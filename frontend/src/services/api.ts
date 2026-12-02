@@ -5,42 +5,131 @@ import {
   AuditLog,
   AuditChainVerifyResponse,
   SecurityExecuteResponse,
-  BenchmarkReport
+  BenchmarkReport,
+  SessionStatus,
+  PlaygroundPreset
 } from "../types";
 
 const API_BASE = "/api";
-const DEFAULT_ADMIN_KEY = "cp_live_admin_secret_key_2026";
 
-const getAdminHeaders = (extraHeaders: Record<string, string> = {}) => {
-  const adminKey = (typeof window !== "undefined" && window.localStorage?.getItem("cp_admin_key")) || DEFAULT_ADMIN_KEY;
-  return {
-    "X-Admin-Key": adminKey,
-    ...extraHeaders
+let inMemoryCsrfToken: string | null = null;
+
+export function setCsrfToken(token: string | null) {
+  inMemoryCsrfToken = token;
+}
+
+/**
+ * Extract CSRF token from memory or browser cookie set by the backend.
+ * Protects against cross-site request forgery when using cookie authentication.
+ */
+function getCsrfToken(): string {
+  if (inMemoryCsrfToken) return inMemoryCsrfToken;
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match(/(?:^|;\s*)cp_csrf_token=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
+/**
+ * Prepare fetch options with secure session credentials and CSRF tokens.
+ * Never stores or transmits static administrative secrets from JavaScript.
+ */
+function prepareFetchOptions(
+  method: string = "GET",
+  extraHeaders: Record<string, string> = {},
+  body?: any
+): RequestInit {
+  const headers: Record<string, string> = { ...extraHeaders };
+
+  // For mutating methods, attach CSRF protection token
+  if (["POST", "PUT", "DELETE", "PATCH"].includes(method.toUpperCase())) {
+    const csrf = getCsrfToken();
+    if (csrf) {
+      headers["X-CSRF-Token"] = csrf;
+    }
+  }
+
+  const options: RequestInit = {
+    method,
+    headers,
+    credentials: "include"
   };
-};
+
+  if (body !== undefined) {
+    if (!headers["Content-Type"]) {
+      headers["Content-Type"] = "application/json";
+    }
+    options.body = typeof body === "string" ? body : JSON.stringify(body);
+  }
+
+  return options;
+}
 
 export const api = {
+  // Authentication & Session Management
+  auth: {
+    async login(adminKey: string): Promise<SessionStatus> {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ key: adminKey })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || "Administrative login failed");
+      }
+      const data = await res.json();
+      if (data.csrf_token) {
+        setCsrfToken(data.csrf_token);
+      }
+      return {
+        authenticated: true,
+        role: data.role || "superadmin",
+        csrf_token: data.csrf_token || null
+      };
+    },
+
+    async logout(): Promise<void> {
+      try {
+        await fetch(`${API_BASE}/auth/logout`, prepareFetchOptions("POST"));
+      } finally {
+        setCsrfToken(null);
+      }
+    },
+
+    async getSession(): Promise<SessionStatus> {
+      const res = await fetch(`${API_BASE}/auth/session`, prepareFetchOptions("GET"));
+      if (!res.ok) {
+        setCsrfToken(null);
+        return { authenticated: false, role: "anonymous" };
+      }
+      const data = await res.json();
+      if (data.csrf_token) {
+        setCsrfToken(data.csrf_token);
+      } else if (!data.authenticated) {
+        setCsrfToken(null);
+      }
+      return data;
+    }
+  },
+
   // System Health
   async getHealth() {
-    const res = await fetch(`${API_BASE}/health`);
+    const res = await fetch(`${API_BASE}/health`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Health check failed");
     return res.json();
   },
 
   // Dashboard Summary
   async getDashboardSummary(): Promise<DashboardSummary> {
-    const res = await fetch(`${API_BASE}/dashboard/summary`, {
-      headers: getAdminHeaders()
-    });
+    const res = await fetch(`${API_BASE}/dashboard/summary`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to fetch dashboard summary");
     return res.json();
   },
 
   // Agents
   async getAgents(): Promise<Agent[]> {
-    const res = await fetch(`${API_BASE}/agents`, {
-      headers: getAdminHeaders()
-    });
+    const res = await fetch(`${API_BASE}/agents`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to fetch agents");
     return res.json();
   },
@@ -52,11 +141,7 @@ export const api = {
     description?: string;
     rate_limit_per_minute: number;
   }) {
-    const res = await fetch(`${API_BASE}/agents`, {
-      method: "POST",
-      headers: getAdminHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify(data)
-    });
+    const res = await fetch(`${API_BASE}/agents`, prepareFetchOptions("POST", {}, data));
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.detail || "Failed to create agent");
@@ -66,9 +151,7 @@ export const api = {
 
   // Policies
   async getPolicies(): Promise<Policy[]> {
-    const res = await fetch(`${API_BASE}/policies`, {
-      headers: getAdminHeaders()
-    });
+    const res = await fetch(`${API_BASE}/policies`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to fetch policies");
     return res.json();
   },
@@ -85,11 +168,7 @@ export const api = {
     denied_fields: string[];
     default_action: string;
   }) {
-    const res = await fetch(`${API_BASE}/policies`, {
-      method: "POST",
-      headers: getAdminHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify(data)
-    });
+    const res = await fetch(`${API_BASE}/policies`, prepareFetchOptions("POST", {}, data));
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.detail || "Failed to create policy");
@@ -106,15 +185,11 @@ export const api = {
     requested_fields: string[];
     parameters?: Record<string, any>;
   }) {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {};
     if (payload.api_key) {
       headers["X-Agent-Key"] = payload.api_key;
     }
-    const res = await fetch(`${API_BASE}/security/evaluate`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(`${API_BASE}/security/evaluate`, prepareFetchOptions("POST", headers, payload));
     if (!res.ok) throw new Error("Evaluation request failed");
     return res.json();
   },
@@ -127,16 +202,18 @@ export const api = {
     requested_fields: string[];
     parameters?: Record<string, any>;
   }): Promise<SecurityExecuteResponse> {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {};
     if (payload.api_key) {
       headers["X-Agent-Key"] = payload.api_key;
     }
-    const res = await fetch(`${API_BASE}/security/execute`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(`${API_BASE}/security/execute`, prepareFetchOptions("POST", headers, payload));
     if (!res.ok) throw new Error("Execution request failed");
+    return res.json();
+  },
+
+  async getPlaygroundPresets(): Promise<PlaygroundPreset[]> {
+    const res = await fetch(`${API_BASE}/security/playground-presets`, prepareFetchOptions("GET"));
+    if (!res.ok) return [];
     return res.json();
   },
 
@@ -147,30 +224,26 @@ export const api = {
     if (decision) params.set("decision", decision);
     params.set("limit", "100");
 
-    const res = await fetch(`${API_BASE}/audit-logs?${params.toString()}`, {
-      headers: getAdminHeaders()
-    });
+    const res = await fetch(`${API_BASE}/audit-logs?${params.toString()}`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to fetch audit logs");
     return res.json();
   },
 
   async verifyAuditChain(): Promise<AuditChainVerifyResponse> {
-    const res = await fetch(`${API_BASE}/audit-logs/verify-chain`, {
-      headers: getAdminHeaders()
-    });
+    const res = await fetch(`${API_BASE}/audit-logs/verify-chain`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to verify audit hash-chain");
     return res.json();
   },
 
   // Benchmarks
   async getBenchmarkResults(): Promise<BenchmarkReport> {
-    const res = await fetch(`${API_BASE}/benchmark/results`);
+    const res = await fetch(`${API_BASE}/benchmark/results`, prepareFetchOptions("GET"));
     if (!res.ok) throw new Error("Failed to load benchmark results");
     return res.json();
   },
 
   async runBenchmark(): Promise<BenchmarkReport> {
-    const res = await fetch(`${API_BASE}/benchmark/run`, { credentials: "same-origin", method: "POST" });
+    const res = await fetch(`${API_BASE}/benchmark/run`, prepareFetchOptions("POST"));
     if (!res.ok) throw new Error("Failed to execute benchmark suite");
     return res.json();
   },
@@ -180,16 +253,15 @@ export const api = {
     const params = new URLSearchParams({ agent_id });
     if (api_key) params.set("api_key", api_key);
 
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {};
     if (api_key) {
       headers["X-Agent-Key"] = api_key;
     }
 
-    const res = await fetch(`${API_BASE}/nlip/process?${params.toString()}`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(nlipMessage)
-    });
+    const res = await fetch(
+      `${API_BASE}/nlip/process?${params.toString()}`,
+      prepareFetchOptions("POST", headers, nlipMessage)
+    );
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.detail || "NLIP processing failed");

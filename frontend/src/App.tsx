@@ -8,11 +8,23 @@ import { AuditLogsView } from './components/AuditLogsView';
 import { BenchmarkView } from './components/BenchmarkView';
 import { NLIPView } from './components/NLIPView';
 import { api } from './services/api';
+import { SessionStatus } from './types';
 import { Shield, ExternalLink } from 'lucide-react';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [systemHealthy, setSystemHealthy] = useState<boolean>(true);
+  const [session, setSession] = useState<SessionStatus>({ authenticated: false, role: 'anonymous' });
+  const [loginModalOpen, setLoginModalOpen] = useState<boolean>(false);
+
+  const checkSession = async () => {
+    try {
+      const s = await api.auth.getSession();
+      setSession(s);
+    } catch {
+      setSession({ authenticated: false, role: 'anonymous' });
+    }
+  };
 
   useEffect(() => {
     const checkHealth = async () => {
@@ -24,9 +36,19 @@ export const App: React.FC = () => {
       }
     };
     checkHealth();
+    checkSession();
     const interval = setInterval(checkHealth, 30000);
     return () => clearInterval(interval);
   }, []);
+
+  const handleLoginSuccess = (newSession: SessionStatus) => {
+    setSession(newSession);
+    setLoginModalOpen(false);
+  };
+
+  const handleLogout = () => {
+    setSession({ authenticated: false, role: 'anonymous' });
+  };
 
   return (
     <div className="min-h-screen bg-[#0b0f17] text-[#e6edf3] flex flex-col font-sans selection:bg-blue-600 selection:text-white">
@@ -35,16 +57,31 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         systemHealthy={systemHealthy}
+        session={session}
+        loginModalOpen={loginModalOpen}
+        setLoginModalOpen={setLoginModalOpen}
+        onLoginSuccess={handleLoginSuccess}
+        onLogout={handleLogout}
       />
 
       {/* Main Content View */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {activeTab === 'dashboard' && <DashboardView />}
+        {activeTab === 'dashboard' && (
+          <DashboardView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
+        )}
         {activeTab === 'playground' && <PlaygroundView />}
-        {activeTab === 'agents' && <AgentsView />}
-        {activeTab === 'policies' && <PoliciesView />}
-        {activeTab === 'audit' && <AuditLogsView />}
-        {activeTab === 'benchmarks' && <BenchmarkView />}
+        {activeTab === 'agents' && (
+          <AgentsView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
+        )}
+        {activeTab === 'policies' && (
+          <PoliciesView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
+        )}
+        {activeTab === 'audit' && (
+          <AuditLogsView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
+        )}
+        {activeTab === 'benchmarks' && (
+          <BenchmarkView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
+        )}
         {activeTab === 'nlip' && <NLIPView />}
       </main>
 

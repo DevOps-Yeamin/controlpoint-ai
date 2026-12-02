@@ -56,7 +56,7 @@ app.add_middleware(
     allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization", "X-Admin-Key", "X-Agent-Key"],
+    allow_headers=["Content-Type", "Authorization", "X-Admin-Key", "X-Agent-Key", "X-CSRF-Token"],
 )
 
 # Security Headers & Request Limit Middleware

@@ -12,9 +12,15 @@ import {
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { api } from '../services/api';
-import { DashboardSummary } from '../types';
+import { DashboardSummary, SessionStatus } from '../types';
+import { AuthBarrier } from './AuthBarrier';
 
-export const DashboardView: React.FC = () => {
+interface DashboardViewProps {
+  session?: SessionStatus;
+  onRequestLogin?: () => void;
+}
+
+export const DashboardView: React.FC<DashboardViewProps> = ({ session, onRequestLogin }) => {
   const [data, setData] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -31,8 +37,31 @@ export const DashboardView: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchDashboard();
-  }, []);
+    if (session === undefined || session.authenticated) {
+      fetchDashboard();
+    } else {
+      setData(null);
+      setLoading(false);
+    }
+  }, [session?.authenticated]);
+
+  if (session && !session.authenticated) {
+    return (
+      <div className="space-y-6">
+        <div className="border-b border-[#21262d] pb-4">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Security Telemetry Dashboard</h1>
+          <p className="text-sm text-gray-400">
+            Real-time deterministic policy enforcement and cryptographic audit status
+          </p>
+        </div>
+        <AuthBarrier
+          title="Security Dashboard Authentication Required"
+          description="Administrative credentials are required to inspect real-time security enforcement metrics, active agents, policies, and tamper-evident audit chains."
+          onRequestLogin={onRequestLogin}
+        />
+      </div>
+    );
+  }
 
   const chartData = data ? [
     { name: 'Allowed', value: data.allowed_requests, color: '#10b981' },

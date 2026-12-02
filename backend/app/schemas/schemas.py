@@ -21,6 +21,13 @@ class AgentBase(BaseModel):
 class AgentCreate(AgentBase):
     api_key: Optional[str] = Field(None, description="Optional custom API key. If omitted, a secure key is auto-generated.")
 
+class AgentUpdate(BaseModel):
+    name: Optional[str] = Field(None, description="Updated display name")
+    role: Optional[str] = Field(None, description="Updated agent role")
+    description: Optional[str] = Field(None, description="Updated description")
+    rate_limit_per_minute: Optional[int] = Field(None, ge=1, le=1000, description="Updated request rate limit")
+    is_active: Optional[bool] = Field(None, description="Active status flag")
+
 class AgentResponse(AgentBase):
     is_active: bool
     created_at: datetime
@@ -45,6 +52,18 @@ class PolicyBase(BaseModel):
 
 class PolicyCreate(PolicyBase):
     pass
+
+class PolicyUpdate(BaseModel):
+    name: Optional[str] = Field(None, description="Updated policy name")
+    version: Optional[str] = Field(None, description="Updated version")
+    description: Optional[str] = Field(None, description="Updated description")
+    target_role: Optional[str] = Field(None, description="Updated target role")
+    target_tool: Optional[str] = Field(None, description="Updated target tool")
+    allowed_operations: Optional[List[str]] = Field(None, description="Updated allowed operations")
+    allowed_fields: Optional[List[str]] = Field(None, description="Updated allowed fields")
+    denied_fields: Optional[List[str]] = Field(None, description="Updated denied fields")
+    default_action: Optional[DecisionEnum] = Field(None, description="Updated default action")
+    is_active: Optional[bool] = Field(None, description="Updated active status")
 
 class PolicyResponse(PolicyBase):
     is_active: bool
@@ -158,24 +177,48 @@ class BenchmarkScenarioResult(BaseModel):
 class BaselineMetric(BaseModel):
     name: str
     description: str
-    attack_success_rate_pct: float
-    attack_prevention_rate_pct: float
-    false_positive_rate_pct: float
-    false_negative_rate_pct: float
-    p50_latency_ms: float
-    p95_latency_ms: float
-    throughput_rps: float
-    enforcement_overhead_ms: float
+    attack_success_rate_pct: Optional[float] = None
+    attack_prevention_rate_pct: Optional[float] = None
+    false_positive_rate_pct: Optional[float] = None
+    false_negative_rate_pct: Optional[float] = None
+    p50_latency_ms: Optional[float] = None
+    p95_latency_ms: Optional[float] = None
+    throughput_rps: Optional[float] = None
+    enforcement_overhead_ms: Optional[float] = None
     audit_chain_verified: bool
 
 class BenchmarkReport(BaseModel):
     total_scenarios: int
     passed_scenarios: int
     failed_scenarios: int
-    prevention_rate_pct: float
-    accuracy_rate_pct: float
-    p50_latency_ms: float
-    p95_latency_ms: float
+    prevention_rate_pct: Optional[float] = None
+    accuracy_rate_pct: Optional[float] = None
+    p50_latency_ms: Optional[float] = None
+    p95_latency_ms: Optional[float] = None
     scenarios: List[BenchmarkScenarioResult]
     timestamp: datetime
     baselines: Optional[List[BaselineMetric]] = None
+
+# ----------------- Authentication & Session Schemas -----------------
+class AdminLoginRequest(BaseModel):
+    key: Optional[str] = None
+    admin_key: Optional[str] = None
+
+class AdminAuthResponse(BaseModel):
+    authenticated: bool = True
+    status: str = "authenticated"
+    role: str = "superadmin"
+    csrf_token: Optional[str] = None
+
+class SessionStatusResponse(BaseModel):
+    authenticated: bool
+    role: str
+    csrf_token: Optional[str] = None
+
+class PlaygroundPreset(BaseModel):
+    id: str
+    name: str
+    role: str
+    api_key: Optional[str] = None
+    default_fields: List[str]
+

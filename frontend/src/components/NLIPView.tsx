@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Layers, Play, CheckCircle2, ShieldCheck, Hash, ExternalLink, Code2 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -22,10 +22,25 @@ export const NLIPView: React.FC = () => {
     JSON.stringify(SAMPLE_NLIP_PAYLOAD, null, 2)
   );
   const [agentId, setAgentId] = useState<string>("hr-agent-01");
-  const [apiKey, setApiKey] = useState<string>("cp_live_hr_specialist_agent_key_2026");
+  const [apiKey, setApiKey] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [response, setResponse] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadPreset = async () => {
+      try {
+        const presets = await api.getPlaygroundPresets();
+        const hr = presets.find(p => p.id === "hr-agent-01");
+        if (hr?.api_key) {
+          setApiKey(hr.api_key);
+        }
+      } catch {
+        // Fallback
+      }
+    };
+    loadPreset();
+  }, []);
 
   const handleProcessNLIP = async () => {
     try {

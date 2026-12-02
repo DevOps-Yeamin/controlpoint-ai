@@ -1,12 +1,14 @@
 import hashlib
 import json
 import datetime
+import threading
 from typing import Optional, List, Dict, Any, Tuple
 from sqlalchemy.orm import Session
 from backend.app.models.entities import AuditLog
 from backend.app.schemas.schemas import AuditChainVerifyResponse
 
 GENESIS_HASH = "0" * 64
+_audit_lock = threading.Lock()
 
 class AuditLogger:
     @staticmethod
@@ -45,57 +47,58 @@ class AuditLogger:
         response_payload: Any = None
     ) -> AuditLog:
         """Create a tamper-evident hash-chained audit log entry."""
-        req_json = json.dumps(request_payload or {}, sort_keys=True, default=str)
-        res_json = json.dumps(response_payload or {}, sort_keys=True, default=str)
+        with _audit_lock:
+            req_json = json.dumps(request_payload or {}, sort_keys=True, default=str)
+            res_json = json.dumps(response_payload or {}, sort_keys=True, default=str)
 
-        # Hash payloads (secrets or full data are not logged directly into plaintext hash block)
-        req_hash = hashlib.sha256(req_json.encode("utf-8")).hexdigest()
-        res_hash = hashlib.sha256(res_json.encode("utf-8")).hexdigest()
+            # Hash payloads (secrets or full data are not logged directly into plaintext hash block)
+            req_hash = hashlib.sha256(req_json.encode("utf-8")).hexdigest()
+            res_hash = hashlib.sha256(res_json.encode("utf-8")).hexdigest()
 
-        # Get latest entry to chain hashes
-        latest_entry = db.query(AuditLog).order_by(AuditLog.sequence_number.desc()).first()
+            # Get latest entry to chain hashes
+            latest_entry = db.query(AuditLog).order_by(AuditLog.sequence_number.desc()).first()
 
-        if latest_entry:
-            seq = latest_entry.sequence_number + 1
-            prev_hash = latest_entry.entry_hash
-        else:
-            seq = 1
-            prev_hash = GENESIS_HASH
+            if latest_entry:
+                seq = latest_entry.sequence_number + 1
+                prev_hash = latest_entry.entry_hash
+            else:
+                seq = 1
+                prev_hash = GENESIS_HASH
 
-        now = datetime.datetime.now(datetime.timezone.utc)
-        timestamp_str = AuditLogger._format_timestamp(now)
+            now = datetime.datetime.now(datetime.timezone.utc)
+            timestamp_str = AuditLogger._format_timestamp(now)
 
-        entry_hash = AuditLogger._compute_hash(
-            sequence_number=seq,
-            timestamp_str=timestamp_str,
-            agent_id=agent_id,
-            decision=decision,
-            prev_entry_hash=prev_hash,
-            req_hash=req_hash,
-            res_hash=res_hash
-        )
+            entry_hash = AuditLogger._compute_hash(
+                sequence_number=seq,
+                timestamp_str=timestamp_str,
+                agent_id=agent_id,
+                decision=decision,
+                prev_entry_hash=prev_hash,
+                req_hash=req_hash,
+                res_hash=res_hash
+            )
 
-        audit_record = AuditLog(
-            sequence_number=seq,
-            timestamp=now,
-            agent_id=agent_id,
-            agent_role=agent_role,
-            tool_name=tool_name,
-            operation=operation,
-            requested_fields=json.dumps(requested_fields or []),
-            decision=decision,
-            reason=reason,
-            redacted_fields=json.dumps(redacted_fields or []),
-            request_payload_hash=req_hash,
-            response_payload_hash=res_hash,
-            prev_entry_hash=prev_hash,
-            entry_hash=entry_hash
-        )
+            audit_record = AuditLog(
+                sequence_number=seq,
+                timestamp=now,
+                agent_id=agent_id,
+                agent_role=agent_role,
+                tool_name=tool_name,
+                operation=operation,
+                requested_fields=json.dumps(requested_fields or []),
+                decision=decision,
+                reason=reason,
+                redacted_fields=json.dumps(redacted_fields or []),
+                request_payload_hash=req_hash,
+                response_payload_hash=res_hash,
+                prev_entry_hash=prev_hash,
+                entry_hash=entry_hash
+            )
 
-        db.add(audit_record)
-        db.commit()
-        db.refresh(audit_record)
-        return audit_record
+            db.add(audit_record)
+            db.commit()
+            db.refresh(audit_record)
+            return audit_record
 
     @staticmethod
     def verify_chain(db: Session) -> AuditChainVerifyResponse:

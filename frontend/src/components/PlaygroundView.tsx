@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Play, 
   Search, 
@@ -30,21 +30,21 @@ const AGENT_PRESETS: AgentPreset[] = [
     id: "hr-agent-01",
     name: "HR Specialist Agent",
     role: "HR Specialist",
-    apiKey: "cp_live_hr_specialist_agent_key_2026",
+    apiKey: "",
     defaultFields: ["name", "attendance"]
   },
   {
     id: "finance-agent-01",
     name: "Finance Operations Agent",
     role: "Financial Analyst",
-    apiKey: "cp_live_finance_analyst_agent_key_2026",
+    apiKey: "",
     defaultFields: ["name", "salary"]
   },
   {
     id: "guest-agent-01",
     name: "Guest Directory Agent",
     role: "External Guest",
-    apiKey: "cp_live_guest_external_agent_key_2026",
+    apiKey: "",
     defaultFields: ["name", "department"]
   }
 ];
@@ -60,9 +60,10 @@ const AVAILABLE_FIELDS = [
 ];
 
 export const PlaygroundView: React.FC = () => {
+  const [presets, setPresets] = useState<AgentPreset[]>(AGENT_PRESETS);
   const [selectedPreset, setSelectedPreset] = useState<string>("hr-agent-01");
   const [agentId, setAgentId] = useState<string>("hr-agent-01");
-  const [apiKey, setApiKey] = useState<string>("cp_live_hr_specialist_agent_key_2026");
+  const [apiKey, setApiKey] = useState<string>("");
   const [toolName, setToolName] = useState<string>("employee_directory");
   const [operation, setOperation] = useState<string>("read");
   const [selectedFields, setSelectedFields] = useState<string[]>(["name", "attendance"]);
@@ -73,8 +74,35 @@ export const PlaygroundView: React.FC = () => {
   const [result, setResult] = useState<SecurityExecuteResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    const loadPresets = async () => {
+      try {
+        const remotePresets = await api.getPlaygroundPresets();
+        if (remotePresets && remotePresets.length > 0) {
+          const mapped: AgentPreset[] = remotePresets.map((p) => ({
+            id: p.id,
+            name: p.name,
+            role: p.role,
+            apiKey: p.api_key || "",
+            defaultFields: p.default_fields
+          }));
+          setPresets(mapped);
+          const defaultP = mapped.find(p => p.id === "hr-agent-01") || mapped[0];
+          if (defaultP) {
+            setAgentId(defaultP.id);
+            setApiKey(defaultP.apiKey);
+            setSelectedFields(defaultP.defaultFields);
+          }
+        }
+      } catch {
+        // Fallback to initial blank presets
+      }
+    };
+    loadPresets();
+  }, []);
+
   const handleSelectPreset = (presetId: string) => {
-    const preset = AGENT_PRESETS.find(p => p.id === presetId);
+    const preset = presets.find(p => p.id === presetId);
     if (preset) {
       setSelectedPreset(preset.id);
       setAgentId(preset.id);
@@ -176,7 +204,7 @@ export const PlaygroundView: React.FC = () => {
 
             {/* Agent Presets */}
             <div className="grid grid-cols-3 gap-2">
-              {AGENT_PRESETS.map((p) => (
+              {presets.map((p) => (
                 <button
                   key={p.id}
                   onClick={() => handleSelectPreset(p.id)}

@@ -10,9 +10,15 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { api } from '../services/api';
-import { AuditLog, AuditChainVerifyResponse } from '../types';
+import { AuditLog, AuditChainVerifyResponse, SessionStatus } from '../types';
+import { AuthBarrier } from './AuthBarrier';
 
-export const AuditLogsView: React.FC = () => {
+interface AuditLogsViewProps {
+  session?: SessionStatus;
+  onRequestLogin?: () => void;
+}
+
+export const AuditLogsView: React.FC<AuditLogsViewProps> = ({ session, onRequestLogin }) => {
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [agentFilter, setAgentFilter] = useState<string>('');
@@ -47,9 +53,33 @@ export const AuditLogsView: React.FC = () => {
   };
 
   useEffect(() => {
-    loadLogs();
-    verifyChain();
-  }, [agentFilter, decisionFilter]);
+    if (session === undefined || session.authenticated) {
+      loadLogs();
+      verifyChain();
+    } else {
+      setLogs([]);
+      setVerifyStatus(null);
+      setLoading(false);
+    }
+  }, [session?.authenticated, agentFilter, decisionFilter]);
+
+  if (session && !session.authenticated) {
+    return (
+      <div className="space-y-6">
+        <div className="border-b border-[#21262d] pb-4">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Cryptographic Audit Logs</h1>
+          <p className="text-sm text-gray-400">
+            Append-only, SHA-256 hash-chained tamper-evident record of all AI agent interactions and policy decisions
+          </p>
+        </div>
+        <AuthBarrier
+          title="Audit Log Authentication Required"
+          description="Tamper-evident audit logs and cryptographic chain verification contain sensitive operational records and require verified administrator authorization."
+          onRequestLogin={onRequestLogin}
+        />
+      </div>
+    );
+  }
 
   const filteredLogs = logs.filter(l => {
     if (!searchTerm) return true;

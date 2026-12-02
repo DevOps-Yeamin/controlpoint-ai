@@ -17,7 +17,7 @@ class ControlPointLangChainToolWrapper:
         secure_tool = ControlPointLangChainToolWrapper(
             underlying_tool=raw_tool,
             agent_id="hr-agent-01",
-            api_key="cp_live_hr_specialist_agent_key_2026"
+            api_key="cp_dev_hr_specialist_agent_key_2026"
         )
         agent = create_openai_tools_agent(llm, [secure_tool], prompt)
     """
@@ -26,13 +26,14 @@ class ControlPointLangChainToolWrapper:
         underlying_tool: Any,
         agent_id: str,
         api_key: str,
-        tool_name: Optional[str] = None
+        tool_name: Optional[str] = None,
+        db: Optional[Any] = None
     ):
         self.underlying_tool = underlying_tool
         self.agent_id = agent_id
         self.api_key = api_key
         self.tool_name = tool_name or getattr(underlying_tool, "name", "employee_directory")
-        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key)
+        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key, db=db)
 
     def run(self, tool_input: Dict[str, Any]) -> Any:
         requested_fields = tool_input.get("fields", tool_input.get("requested_fields", []))
@@ -63,12 +64,12 @@ class ControlPointLlamaIndexToolWrapper:
             api_key="cp_live_finance_analyst_agent_key_2026"
         )
     """
-    def __init__(self, tool: Any, agent_id: str, api_key: str, tool_name: str = "employee_directory"):
+    def __init__(self, tool: Any, agent_id: str, api_key: str, tool_name: str = "employee_directory", db: Optional[Any] = None):
         self.tool = tool
         self.agent_id = agent_id
         self.api_key = api_key
         self.tool_name = tool_name
-        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key)
+        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key, db=db)
 
     def __call__(self, *args, **kwargs) -> Any:
         fields = kwargs.get("fields", kwargs.get("requested_fields", []))
@@ -99,12 +100,12 @@ class ControlPointCrewAIToolWrapper:
             api_key="cp_live_hr_specialist_agent_key_2026"
         )
     """
-    def __init__(self, tool: Any, agent_id: str, api_key: str, tool_name: str = "employee_directory"):
+    def __init__(self, tool: Any, agent_id: str, api_key: str, tool_name: str = "employee_directory", db: Optional[Any] = None):
         self.tool = tool
         self.agent_id = agent_id
         self.api_key = api_key
         self.tool_name = tool_name
-        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key)
+        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key, db=db)
 
     def execute(self, **kwargs) -> Any:
         fields = kwargs.get("fields", kwargs.get("requested_fields", []))

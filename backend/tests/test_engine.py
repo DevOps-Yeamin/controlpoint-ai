@@ -3,6 +3,7 @@ from backend.app.models.entities import Agent, Policy, AuditLog
 from backend.app.schemas.schemas import DecisionEnum
 from backend.app.engine.normalizer import RequestNormalizer
 from backend.app.engine.identity import IdentityValidator, hash_api_key
+from backend.app.engine.seed import SEED_KEYS
 from backend.app.engine.rate_limiter import rate_limiter
 from backend.app.engine.sensitive_data import SensitiveDataInspector
 from backend.app.engine.policy_engine import PolicyEngine
@@ -30,7 +31,7 @@ def test_identity_validator(db_session):
     agent, err = IdentityValidator.validate(
         db_session,
         agent_id="hr-agent-01",
-        api_key="cp_live_hr_specialist_agent_key_2026"
+        api_key=SEED_KEYS["hr-agent-01"]
     )
     assert agent is not None
     assert err is None

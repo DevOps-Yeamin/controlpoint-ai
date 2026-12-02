@@ -1,13 +1,14 @@
+import os
 import json
 from sqlalchemy.orm import Session
 from backend.app.models.entities import Agent, Policy, SyntheticEmployee, AuditLog
 from backend.app.engine.identity import hash_api_key
 
-# Predefined API keys for demo agents (transparently documented for reproducible evaluation)
+# Development demo agent keys (overrideable via environment variables)
 SEED_KEYS = {
-    "hr-agent-01": "cp_live_hr_specialist_agent_key_2026",
-    "finance-agent-01": "cp_live_finance_analyst_agent_key_2026",
-    "guest-agent-01": "cp_live_guest_external_agent_key_2026"
+    "hr-agent-01": os.getenv("DEMO_HR_AGENT_KEY", "cp_dev_hr_specialist_agent_key_2026"),
+    "finance-agent-01": os.getenv("DEMO_FINANCE_AGENT_KEY", "cp_dev_finance_analyst_agent_key_2026"),
+    "guest-agent-01": os.getenv("DEMO_GUEST_AGENT_KEY", "cp_dev_guest_external_agent_key_2026")
 }
 
 def seed_database(db: Session):
@@ -83,7 +84,7 @@ def seed_database(db: Session):
                 role="HR Specialist",
                 description="Autonomous HR Assistant authorized for employee profile & attendance queries.",
                 api_key_hash=hash_api_key(SEED_KEYS["hr-agent-01"]),
-                api_key_prefix="cp_live_hr...",
+                api_key_prefix=f"{SEED_KEYS['hr-agent-01'][:12]}...",
                 rate_limit_per_minute=20,
                 is_active=True
             ),
@@ -93,7 +94,7 @@ def seed_database(db: Session):
                 role="Financial Analyst",
                 description="Automated financial planning agent authorized for payroll and compensation records.",
                 api_key_hash=hash_api_key(SEED_KEYS["finance-agent-01"]),
-                api_key_prefix="cp_live_fin...",
+                api_key_prefix=f"{SEED_KEYS['finance-agent-01'][:12]}...",
                 rate_limit_per_minute=20,
                 is_active=True
             ),
@@ -103,12 +104,20 @@ def seed_database(db: Session):
                 role="External Guest",
                 description="Public-facing assistant with restricted access strictly limited to directory name & department.",
                 api_key_hash=hash_api_key(SEED_KEYS["guest-agent-01"]),
-                api_key_prefix="cp_live_gue...",
+                api_key_prefix=f"{SEED_KEYS['guest-agent-01'][:12]}...",
                 rate_limit_per_minute=5,
                 is_active=True
             ),
         ]
         db.add_all(agents)
+        db.commit()
+    else:
+        # Keep dev seed agents in sync with current SEED_KEYS
+        for agent_id, key in SEED_KEYS.items():
+            ag = db.query(Agent).filter(Agent.id == agent_id).first()
+            if ag:
+                ag.api_key_hash = hash_api_key(key)
+                ag.api_key_prefix = f"{key[:12]}..."
         db.commit()
 
     # 3. Seed Policies

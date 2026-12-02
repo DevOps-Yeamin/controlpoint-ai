@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1471.5394999999996 1577.45" width="1471.5394999999996" height="1577.45" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="User" x1="91.8055" y1="92.45" x2="91.8055" y2="1547.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="FE" x1="422.57549999999986" y1="70" x2="422.57549999999986" y2="1547.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="BE" x1="775.3234999999997" y1="70" x2="775.3234999999997" y2="1547.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="DB" x1="1169.3574999999996" y1="70" x2="1169.3574999999996" y2="1547.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="block" data-type="par" data-label="Parallel Telemetry Ingestion">
+  <rect x="337.06149999999985" y="657.45" width="931.1479999999999" height="420" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="337.06149999999985" y="657.45" width="217" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="345.06149999999985" y="667.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">par [Parallel Telemetry Ingestion]</text>
+</g>
+<g class="message" data-from="User" data-to="FE" data-label="Open ControlPoint-AI Dashboard" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="1">
+  <line x1="91.8055" y1="112.45" x2="422.57549999999986" y2="112.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="169.19049999999993" y="94.3" width="176" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="102.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Open ControlPoint-AI Dashboard</text>
+  <circle class="sequence-number" cx="91.8055" cy="112.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="91.8055" y="112.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">1</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="GET /api/auth/session (credentials: include)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="2">
+  <line x1="422.57549999999986" y1="152.45" x2="775.3234999999997" y2="152.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="482.44949999999983" y="134.29999999999998" width="233" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="142.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/auth/session (credentials: include)</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="152.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="152.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">2</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="HTTP 200 { authenticated: false, role: &quot;anonymous&quot; }" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="3">
+  <line x1="775.3234999999997" y1="192.45" x2="422.57549999999986" y2="192.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="464.44949999999983" y="174.29999999999998" width="269" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="182.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 { authenticated: false, role: &quot;anonymous&quot; }</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="192.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="192.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">3</text>
+</g>
+<g class="message" data-from="FE" data-to="User" data-label="Display &quot;Administrator Authentication Required&quot; (AuthBarrier)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="4">
+  <line x1="422.57549999999986" y1="232.45" x2="91.8055" y2="232.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="96.19049999999993" y="214.29999999999998" width="322" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="222.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Display &quot;Administrator Authentication Required&quot; (AuthBarrier)</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="232.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="232.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">4</text>
+</g>
+<g class="message" data-from="User" data-to="FE" data-label="Click &quot;Authenticate as Administrator&quot;, enter key" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="5">
+  <line x1="91.8055" y1="314.45" x2="422.57549999999986" y2="314.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="133.69049999999993" y="296.3" width="247" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="304.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Click &quot;Authenticate as Administrator&quot;, enter key</text>
+  <circle class="sequence-number" cx="91.8055" cy="314.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="91.8055" y="314.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">5</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="POST /api/auth/login { &quot;key&quot;: &quot;&lt;ADMIN_KEY&gt;&quot; }" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="6">
+  <line x1="422.57549999999986" y1="354.45" x2="775.3234999999997" y2="354.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="477.44949999999983" y="336.3" width="243" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="344.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/auth/login { &quot;key&quot;: &quot;&lt;ADMIN_KEY&gt;&quot; }</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="354.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="354.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">6</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Validate key (constant-time HMAC against settings.ADMIN_API_KEY)" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="7">
+  <polyline points="775.3234999999997,394.45 805.3234999999997,394.45 805.3234999999997,414.45 775.3234999999997,414.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="810.3234999999997" y="396.3" width="359" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="813.3234999999997" y="404.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Validate key (constant-time HMAC against settings.ADMIN_API_KEY)</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="394.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="394.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">7</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Generate session_id &amp; CSRF token; HMAC-sign payload" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="8">
+  <polyline points="775.3234999999997,464.45 805.3234999999997,464.45 805.3234999999997,484.45 775.3234999999997,484.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="810.3234999999997" y="466.3" width="296" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="813.3234999999997" y="474.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Generate session_id &amp; CSRF token; HMAC-sign payload</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="464.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="464.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">8</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="HTTP 200 { authenticated: true, role: &quot;superadmin&quot;, csrf_token: &quot;...&quot; }
+Set-Cookie: cp_session=...; HttpOnly; SameSite=lax; Path=/
+Set-Cookie: cp_csrf_token=...; SameSite=lax; Path=/" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="9">
+  <line x1="775.3234999999997" y1="534.45" x2="422.57549999999986" y2="534.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="425.94949999999983" y="502.00000000000006" width="346" height="44.900000000000006" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="524.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)"><tspan x="598.9494999999998" dy="-10.450000000000001">HTTP 200 { authenticated: true, role: &quot;superadmin&quot;, csrf_token: &quot;...&quot; }</tspan><tspan x="598.9494999999998" dy="14.3">Set-Cookie: cp_session=...; HttpOnly; SameSite=lax; Path=/</tspan><tspan x="598.9494999999998" dy="14.3">Set-Cookie: cp_csrf_token=...; SameSite=lax; Path=/</tspan></text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="534.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="534.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">9</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="GET /api/auth/session (cookie attached)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="10">
+  <line x1="422.57549999999986" y1="589.45" x2="775.3234999999997" y2="589.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="492.44949999999983" y="571.3000000000001" width="213" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="579.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/auth/session (cookie attached)</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="589.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="589.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">10</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="HTTP 200 { authenticated: true, role: &quot;superadmin&quot;, csrf_token: &quot;...&quot; }" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="11">
+  <line x1="775.3234999999997" y1="629.45" x2="422.57549999999986" y2="629.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="425.94949999999983" y="611.3000000000001" width="346" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="619.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 { authenticated: true, role: &quot;superadmin&quot;, csrf_token: &quot;...&quot; }</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="629.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="629.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">11</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="GET /api/dashboard/summary" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="12">
+  <line x1="422.57549999999986" y1="697.45" x2="1169.3574999999996" y2="697.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="713.9664999999998" y="679.3000000000001" width="164" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="687.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/dashboard/summary</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="697.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="697.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">12</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Live Metrics &amp; Hash-Chain Integrity)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="13">
+  <line x1="1169.3574999999996" y1="737.45" x2="422.57549999999986" y2="737.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="661.9664999999998" y="719.3000000000001" width="268" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="727.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Live Metrics &amp; Hash-Chain Integrity)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="737.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="737.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">13</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="GET /api/agents" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="14">
+  <line x1="422.57549999999986" y1="777.45" x2="1169.3574999999996" y2="777.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="750.4664999999998" y="759.3000000000001" width="91" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="767.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/agents</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="777.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="777.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">14</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Registered Agent Inventory)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="15">
+  <line x1="1169.3574999999996" y1="817.45" x2="422.57549999999986" y2="817.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="681.4664999999998" y="799.3000000000001" width="229" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="807.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Registered Agent Inventory)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="817.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="817.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">15</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="GET /api/policies" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="16">
+  <line x1="422.57549999999986" y1="857.45" x2="1169.3574999999996" y2="857.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="747.4664999999998" y="839.3000000000001" width="97" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="847.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/policies</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="857.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="857.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">16</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Deterministic Policy Rules)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="17">
+  <line x1="1169.3574999999996" y1="897.45" x2="422.57549999999986" y2="897.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="685.4664999999998" y="879.3000000000001" width="221" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="887.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Deterministic Policy Rules)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="897.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="897.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">17</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="GET /api/audit-logs" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="18">
+  <line x1="422.57549999999986" y1="937.45" x2="1169.3574999999996" y2="937.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="742.9664999999998" y="919.3000000000001" width="106" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="927.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/audit-logs</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="937.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="937.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">18</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Tamper-Evident Audit Records)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="19">
+  <line x1="1169.3574999999996" y1="977.45" x2="422.57549999999986" y2="977.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="672.9664999999998" y="959.3000000000001" width="246" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="967.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Tamper-Evident Audit Records)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="977.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="977.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">19</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="GET /api/benchmark/results" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="20">
+  <line x1="422.57549999999986" y1="1017.45" x2="1169.3574999999996" y2="1017.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="718.4664999999998" y="999.3000000000001" width="155" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="1007.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/benchmark/results</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="1017.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="1017.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">20</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Precomputed Scenario Metrics)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="21">
+  <line x1="1169.3574999999996" y1="1057.45" x2="422.57549999999986" y2="1057.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="671.4664999999998" y="1039.3" width="249" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="1047.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Precomputed Scenario Metrics)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="1057.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="1057.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">21</text>
+</g>
+<g class="message" data-from="User" data-to="FE" data-label="Click &quot;Run Benchmark Suite&quot;" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="22">
+  <line x1="91.8055" y1="1112.45" x2="422.57549999999986" y2="1112.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="180.19049999999993" y="1094.3" width="154" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="1102.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Click &quot;Run Benchmark Suite&quot;</text>
+  <circle class="sequence-number" cx="91.8055" cy="1112.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="91.8055" y="1112.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">22</text>
+</g>
+<g class="message" data-from="FE" data-to="DB" data-label="POST /api/benchmark/run [Header: X-CSRF-Token]" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="23">
+  <line x1="422.57549999999986" y1="1152.45" x2="1169.3574999999996" y2="1152.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="657.9664999999998" y="1134.3" width="276" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="1142.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/benchmark/run [Header: X-CSRF-Token]</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="1152.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="1152.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">23</text>
+</g>
+<g class="message" data-from="DB" data-to="DB" data-label="Verify cp_session cookie &amp; validate CSRF token" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="24">
+  <polyline points="1169.3574999999996,1192.45 1199.3574999999996,1192.45 1199.3574999999996,1212.45 1169.3574999999996,1212.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1204.3574999999996" y="1194.3" width="255" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1207.3574999999996" y="1202.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Verify cp_session cookie &amp; validate CSRF token</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="1192.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="1192.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">24</text>
+</g>
+<g class="message" data-from="DB" data-to="FE" data-label="HTTP 200 OK (Fresh benchmark execution report)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="25">
+  <line x1="1169.3574999999996" y1="1262.45" x2="422.57549999999986" y2="1262.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="661.9664999999998" y="1244.3" width="268" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="795.9664999999998" y="1252.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 OK (Fresh benchmark execution report)</text>
+  <circle class="sequence-number" cx="1169.3574999999996" cy="1262.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1169.3574999999996" y="1262.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">25</text>
+</g>
+<g class="message" data-from="User" data-to="FE" data-label="Click &quot;Log Out&quot;" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="26">
+  <line x1="91.8055" y1="1317.45" x2="422.57549999999986" y2="1317.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="215.69049999999993" y="1299.3" width="83" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="1307.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Click &quot;Log Out&quot;</text>
+  <circle class="sequence-number" cx="91.8055" cy="1317.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="91.8055" y="1317.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">26</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="POST /api/auth/logout [Header: X-CSRF-Token]" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="27">
+  <line x1="422.57549999999986" y1="1357.45" x2="775.3234999999997" y2="1357.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="472.44949999999983" y="1339.3" width="253" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="1347.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/auth/logout [Header: X-CSRF-Token]</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="1357.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="1357.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">27</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Terminate session in registry &amp; delete cookies" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="28">
+  <polyline points="775.3234999999997,1397.45 805.3234999999997,1397.45 805.3234999999997,1417.45 775.3234999999997,1417.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="810.3234999999997" y="1399.3" width="245" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="813.3234999999997" y="1407.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Terminate session in registry &amp; delete cookies</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="1397.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="1397.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">28</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="HTTP 200 { authenticated: false }" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="29">
+  <line x1="775.3234999999997" y1="1467.45" x2="422.57549999999986" y2="1467.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="512.9494999999998" y="1449.3" width="172" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="598.9494999999998" y="1457.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP 200 { authenticated: false }</text>
+  <circle class="sequence-number" cx="775.3234999999997" cy="1467.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="775.3234999999997" y="1467.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">29</text>
+</g>
+<g class="message" data-from="FE" data-to="User" data-label="Views instantly lock down to AuthBarrier" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="30">
+  <line x1="422.57549999999986" y1="1507.45" x2="91.8055" y2="1507.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="150.19049999999993" y="1489.3" width="214" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="257.19049999999993" y="1497.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Views instantly lock down to AuthBarrier</text>
+  <circle class="sequence-number" cx="422.57549999999986" cy="1507.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="422.57549999999986" y="1507.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">30</text>
+</g>
+<g class="note" data-position="over" data-actors="FE">
+  <polygon points="272.8334999999999,240.45 566.3174999999999,240.45 572.3174999999999,246.45 572.3174999999999,263.45 272.8334999999999,263.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="566.3174999999999,240.45 572.3174999999999,246.45 566.3174999999999,246.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="422.57549999999986" y="251.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Protected GET requests are not fired while unauthenticated</text>
+</g>
+<g class="note" data-position="over" data-actors="User,DB">
+  <polygon points="490.64049999999975,267.45 764.5224999999998,267.45 770.5224999999998,273.45 770.5224999999998,290.45 490.64049999999975,290.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="764.5224999999998,267.45 770.5224999999998,273.45 764.5224999999998,273.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="630.5814999999998" y="278.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Phase 2: Administrative Login &amp; Session Establishment</text>
+</g>
+<g class="note" data-position="over" data-actors="User,DB">
+  <polygon points="485.59149999999977,542.45 769.5714999999998,542.45 775.5714999999998,548.45 775.5714999999998,565.45 485.59149999999977,565.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="769.5714999999998,542.45 775.5714999999998,548.45 769.5714999999998,548.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="630.5814999999998" y="553.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Phase 3: Authenticated Telemetry &amp; Management Access</text>
+</g>
+<g class="note" data-position="over" data-actors="User,DB">
+  <polygon points="514.6974999999998,1065.45 740.4654999999997,1065.45 746.4654999999997,1071.45 746.4654999999997,1088.45 514.6974999999998,1088.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="740.4654999999997,1065.45 746.4654999999997,1071.45 740.4654999999997,1071.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="630.5814999999998" y="1076.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Phase 4: Mutating Actions &amp; CSRF Validation</text>
+</g>
+<g class="note" data-position="over" data-actors="User,DB">
+  <polygon points="548.2584999999998,1270.45 706.9044999999999,1270.45 712.9044999999999,1276.45 712.9044999999999,1293.45 548.2584999999998,1293.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="706.9044999999999,1270.45 712.9044999999999,1276.45 706.9044999999999,1276.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="630.5814999999998" y="1281.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Phase 5: Logout &amp; Invalidation</text>
+</g>
+<g class="actor" data-id="User" data-label="User / Browser" data-type="actor">
+  <g transform="translate(73.8055,32) scale(1.5)">
+    <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M5.62842 18.3563C7.08963 17.0398 9.39997 16 12 16C14.6 16 16.9104 17.0398 18.3716 18.3563" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+  </g>
+  <text x="91.8055" y="84" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">User / Browser</text>
+</g>
+<g class="actor" data-id="FE" data-label="Frontend React App" data-type="participant">
+  <rect x="347.06149999999985" y="30" width="151.028" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="422.57549999999986" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Frontend React App</text>
+</g>
+<g class="actor" data-id="BE" data-label="FastAPI Auth Engine" data-type="participant">
+  <rect x="698.3274999999998" y="30" width="153.99200000000002" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="775.3234999999997" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI Auth Engine</text>
+</g>
+<g class="actor" data-id="DB" data-label="Protected Backend APIs" data-type="participant">
+  <rect x="1080.5054999999995" y="30" width="177.70399999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1169.3574999999996" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Protected Backend APIs</text>
+</g>
+</svg>

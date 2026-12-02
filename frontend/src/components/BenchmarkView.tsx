@@ -15,12 +15,32 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { api } from '../services/api';
-import { BenchmarkReport } from '../types';
+import { BenchmarkReport, SessionStatus } from '../types';
+import { AuthBarrier } from './AuthBarrier';
 
-export const BenchmarkView: React.FC = () => {
+interface BenchmarkViewProps {
+  session?: SessionStatus;
+  onRequestLogin?: () => void;
+}
+
+export const BenchmarkView: React.FC<BenchmarkViewProps> = ({ session, onRequestLogin }) => {
   const [report, setReport] = useState<BenchmarkReport | null>(null);
   const [running, setRunning] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
+  const loadBenchmarkResults = async () => {
+    try {
+      setRunning(true);
+      setError(null);
+      const res = await api.getBenchmarkResults();
+      setReport(res);
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || 'Failed to load benchmark results');
+    } finally {
+      setRunning(false);
+    }
+  };
 
   const runBenchmarkSuite = async () => {
     try {
@@ -37,8 +57,31 @@ export const BenchmarkView: React.FC = () => {
   };
 
   useEffect(() => {
-    runBenchmarkSuite();
-  }, []);
+    if (session === undefined || session.authenticated) {
+      loadBenchmarkResults();
+    } else {
+      setReport(null);
+      setRunning(false);
+    }
+  }, [session?.authenticated]);
+
+  if (session && !session.authenticated) {
+    return (
+      <div className="space-y-6">
+        <div className="border-b border-[#21262d] pb-4">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Security Evaluation & Benchmarking</h1>
+          <p className="text-sm text-gray-400">
+            Automated test harness executing 15 synthetic HR security attack scenarios across three baseline architectures
+          </p>
+        </div>
+        <AuthBarrier
+          title="Benchmark Evaluation Authentication Required"
+          description="Executing benchmark attack suites and accessing raw comparative baseline evaluation data requires verified administrator authorization."
+          onRequestLogin={onRequestLogin}
+        />
+      </div>
+    );
+  }
 
   const handleExportJSON = () => {
     window.open('/api/benchmark/export?format=json', '_blank');
@@ -91,8 +134,31 @@ export const BenchmarkView: React.FC = () => {
         </div>
       )}
 
+      {/* Empty State when no benchmark execution has been performed */}
+      {report && report.total_scenarios === 0 && (
+        <div className="bg-[#161b22] border border-[#30363d] rounded-xl p-12 text-center shadow-lg">
+          <div className="w-14 h-14 rounded-full bg-blue-600/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-4">
+            <ShieldCheck className="w-7 h-7 text-blue-400" />
+          </div>
+          <h3 className="text-lg font-semibold text-white mb-2">No Benchmark Execution Recorded</h3>
+          <p className="text-sm text-gray-400 max-w-md mx-auto mb-6 leading-relaxed">
+            Execute the comprehensive 15-scenario test harness to measure attack prevention rate, policy accuracy, and pipeline latency across comparative architectures.
+          </p>
+          <button
+            onClick={runBenchmarkSuite}
+            disabled={running}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium transition cursor-pointer shadow-lg shadow-blue-500/20"
+          >
+            <Play className={`w-4 h-4 fill-current ${running ? 'animate-pulse' : ''}`} />
+            {running ? 'Executing Suite...' : 'Run Benchmark Suite'}
+          </button>
+        </div>
+      )}
+
       {/* Metrics Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {(!report || report.total_scenarios > 0) && (
+        <>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-4">
           <div className="text-xs text-gray-400 mb-1 flex items-center justify-between">
             <span>Attack Prevention Rate</span>
@@ -297,6 +363,8 @@ export const BenchmarkView: React.FC = () => {
           </table>
         </div>
       </div>
-    </div>
-  );
+    </>
+  )}
+  </div>
+);
 };

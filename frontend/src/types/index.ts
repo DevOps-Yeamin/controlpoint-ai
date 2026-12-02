@@ -87,14 +87,14 @@ export interface BenchmarkScenarioResult {
 export interface BaselineMetric {
   name: string;
   description: string;
-  attack_success_rate_pct: number;
-  attack_prevention_rate_pct: number;
-  false_positive_rate_pct: number;
-  false_negative_rate_pct: number;
-  p50_latency_ms: number;
-  p95_latency_ms: number;
-  throughput_rps: number;
-  enforcement_overhead_ms: number;
+  attack_success_rate_pct?: number | null;
+  attack_prevention_rate_pct?: number | null;
+  false_positive_rate_pct?: number | null;
+  false_negative_rate_pct?: number | null;
+  p50_latency_ms?: number | null;
+  p95_latency_ms?: number | null;
+  throughput_rps?: number | null;
+  enforcement_overhead_ms?: number | null;
   audit_chain_verified: boolean;
 }
 
@@ -102,10 +102,10 @@ export interface BenchmarkReport {
   total_scenarios: number;
   passed_scenarios: number;
   failed_scenarios: number;
-  prevention_rate_pct: number;
-  accuracy_rate_pct: number;
-  p50_latency_ms: number;
-  p95_latency_ms: number;
+  prevention_rate_pct?: number | null;
+  accuracy_rate_pct?: number | null;
+  p50_latency_ms?: number | null;
+  p95_latency_ms?: number | null;
   scenarios: BenchmarkScenarioResult[];
   timestamp: string;
   baselines?: BaselineMetric[];
@@ -117,4 +117,18 @@ export interface AuditChainVerifyResponse {
   verified_records: number;
   broken_sequence?: number;
   error_message?: string;
+}
+
+export interface SessionStatus {
+  authenticated: boolean;
+  role: string;
+  csrf_token?: string | null;
+}
+
+export interface PlaygroundPreset {
+  id: string;
+  name: string;
+  role: string;
+  api_key?: string | null;
+  default_fields: string[];
 }

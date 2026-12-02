@@ -11,16 +11,18 @@ class ControlPointLocalInterceptor:
     """
     Direct in-process interceptor connecting an agent runtime to the ControlPoint-AI Security Engine.
     """
-    def __init__(self, agent_id: str, api_key: str):
+    def __init__(self, agent_id: str, api_key: str, db: Optional[Any] = None):
         self.agent_id = agent_id
         self.api_key = api_key
+        self.db = db
 
     def call_tool_securely(
         self,
         tool_name: str,
         operation: str = "read",
         requested_fields: Optional[List[str]] = None,
-        parameters: Optional[Dict[str, Any]] = None
+        parameters: Optional[Dict[str, Any]] = None,
+        db: Optional[Any] = None
     ) -> SecurityExecuteResponse:
         """
         Execute tool call under ControlPoint-AI policy enforcement.
@@ -33,21 +35,26 @@ class ControlPointLocalInterceptor:
             requested_fields=requested_fields or [],
             parameters=parameters or {}
         )
-        db = SessionLocal()
+        target_db = db or self.db
+        close_on_exit = False
+        if target_db is None:
+            target_db = SessionLocal()
+            close_on_exit = True
         try:
-            return execute_tool_request(req, db=db)
+            return execute_tool_request(req, db=target_db)
         finally:
-            db.close()
+            if close_on_exit:
+                target_db.close()
 
 class SecurePythonAgent:
     """
     Example autonomous agent operating with ControlPoint-AI Type-3 security guardrails.
     """
-    def __init__(self, agent_id: str, name: str, role: str, api_key: str):
+    def __init__(self, agent_id: str, name: str, role: str, api_key: str, db: Optional[Any] = None):
         self.agent_id = agent_id
         self.name = name
         self.role = role
-        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key)
+        self.interceptor = ControlPointLocalInterceptor(agent_id=agent_id, api_key=api_key, db=db)
 
     def query_employee_directory(
         self,

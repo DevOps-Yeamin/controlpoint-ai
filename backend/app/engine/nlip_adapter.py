@@ -48,12 +48,25 @@ class NLIPAdapter:
             try:
                 content = json.loads(content)
             except Exception:
-                content = {"raw_text": content}
+                raise ValueError("Malformed NLIP message: 'content' string is not valid JSON.")
 
-        tool_name = content.get("tool_name", "employee_directory")
-        operation = content.get("operation", "read")
+        if not isinstance(content, dict):
+            raise ValueError("Malformed NLIP message: 'content' must be a JSON object or dictionary.")
+
+        if "tool_name" not in content or not content["tool_name"]:
+            raise ValueError("Malformed NLIP message: missing required field 'tool_name' in content.")
+
+        if "operation" not in content or not content["operation"]:
+            raise ValueError("Malformed NLIP message: missing required field 'operation' in content.")
+
+        tool_name = str(content["tool_name"]).strip()
+        operation = str(content["operation"]).strip()
         requested_fields = content.get("requested_fields", [])
+        if not isinstance(requested_fields, list):
+            raise ValueError("Malformed NLIP message: 'requested_fields' must be a list.")
         parameters = content.get("parameters", {})
+        if not isinstance(parameters, dict):
+            raise ValueError("Malformed NLIP message: 'parameters' must be a dictionary.")
 
         return NormalizedRequest(
             agent_id=agent_id,

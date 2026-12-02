@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Lock, Plus, ShieldCheck, ShieldAlert, EyeOff, Tag, Check } from 'lucide-react';
 import { api } from '../services/api';
-import { Policy } from '../types';
+import { Policy, SessionStatus } from '../types';
+import { AuthBarrier } from './AuthBarrier';
 
-export const PoliciesView: React.FC = () => {
+interface PoliciesViewProps {
+  session?: SessionStatus;
+  onRequestLogin?: () => void;
+}
+
+export const PoliciesView: React.FC<PoliciesViewProps> = ({ session, onRequestLogin }) => {
   const [policies, setPolicies] = useState<Policy[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -32,8 +38,31 @@ export const PoliciesView: React.FC = () => {
   };
 
   useEffect(() => {
-    loadPolicies();
-  }, []);
+    if (session === undefined || session.authenticated) {
+      loadPolicies();
+    } else {
+      setPolicies([]);
+      setLoading(false);
+    }
+  }, [session?.authenticated]);
+
+  if (session && !session.authenticated) {
+    return (
+      <div className="space-y-6">
+        <div className="border-b border-[#21262d] pb-4">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Security Policy Engine</h1>
+          <p className="text-sm text-gray-400">
+            Fine-grained Type-3 authorization rules, tool permissions, and sensitive field redaction schemas
+          </p>
+        </div>
+        <AuthBarrier
+          title="Policy Management Authentication Required"
+          description="Configuring and modifying deterministic security policies requires verified administrator authorization."
+          onRequestLogin={onRequestLogin}
+        />
+      </div>
+    );
+  }
 
   const handleCreatePolicy = async (e: React.FormEvent) => {
     e.preventDefault();

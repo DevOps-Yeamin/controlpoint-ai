@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Bot, Plus, Key, Clock, ShieldCheck, Check } from 'lucide-react';
 import { api } from '../services/api';
-import { Agent } from '../types';
+import { Agent, SessionStatus } from '../types';
+import { AuthBarrier } from './AuthBarrier';
 
-export const AgentsView: React.FC = () => {
+interface AgentsViewProps {
+  session?: SessionStatus;
+  onRequestLogin?: () => void;
+}
+
+export const AgentsView: React.FC<AgentsViewProps> = ({ session, onRequestLogin }) => {
   const [agents, setAgents] = useState<Agent[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -30,8 +36,31 @@ export const AgentsView: React.FC = () => {
   };
 
   useEffect(() => {
-    loadAgents();
-  }, []);
+    if (session === undefined || session.authenticated) {
+      loadAgents();
+    } else {
+      setAgents([]);
+      setLoading(false);
+    }
+  }, [session?.authenticated]);
+
+  if (session && !session.authenticated) {
+    return (
+      <div className="space-y-6">
+        <div className="border-b border-[#21262d] pb-4">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Agent Registry & Identity Management</h1>
+          <p className="text-sm text-gray-400">
+            Autonomous AI agent lifecycle, role assignments, and cryptographic credential governance
+          </p>
+        </div>
+        <AuthBarrier
+          title="Agent Management Authentication Required"
+          description="Viewing, registering, and rotating credentials for autonomous AI agents requires verified administrator authorization."
+          onRequestLogin={onRequestLogin}
+        />
+      </div>
+    );
+  }
 
   const handleCreateAgent = async (e: React.FormEvent) => {
     e.preventDefault();

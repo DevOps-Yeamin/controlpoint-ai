@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, 
   Terminal, 
@@ -8,17 +8,67 @@ import {
   Activity, 
   Layers,
   Menu,
-  X
+  X,
+  LogIn,
+  LogOut,
+  UserCheck
 } from 'lucide-react';
+import { api } from '../services/api';
+import { SessionStatus } from '../types';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   systemHealthy: boolean;
+  session: SessionStatus;
+  loginModalOpen: boolean;
+  setLoginModalOpen: (open: boolean) => void;
+  onLoginSuccess: (session: SessionStatus) => void;
+  onLogout: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, systemHealthy }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeTab,
+  setActiveTab,
+  systemHealthy,
+  session,
+  loginModalOpen,
+  setLoginModalOpen,
+  onLoginSuccess,
+  onLogout
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [adminKeyInput, setAdminKeyInput] = useState<string>('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginLoading, setLoginLoading] = useState<boolean>(false);
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!adminKeyInput.trim()) return;
+
+    try {
+      setLoginLoading(true);
+      setLoginError(null);
+      const res = await api.auth.login(adminKeyInput.trim());
+      onLoginSuccess(res);
+      setAdminKeyInput('');
+      setLoginModalOpen(false);
+    } catch (err: any) {
+      setLoginError(err.message || 'Login failed');
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await api.auth.logout();
+    } catch {
+      // Ignored
+    } finally {
+      onLogout();
+    }
+  };
 
   const navItems = [
     { id: 'dashboard', label: 'Security Dashboard', icon: Activity },
@@ -62,8 +112,34 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, systemH
             </div>
           </div>
 
-          {/* Right Controls: Health Status & Mobile Toggle */}
+          {/* Right Controls: Auth Session, Health Status & Mobile Toggle */}
           <div className="flex items-center gap-3 flex-shrink-0">
+            {/* Session Indicator & Controls */}
+            {session.authenticated ? (
+              <div className="flex items-center gap-2">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/70 border border-emerald-800 text-[11px] text-emerald-300 font-mono">
+                  <UserCheck className="w-3.5 h-3.5" />
+                  Admin Session
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#161b22] hover:bg-[#21262d] border border-[#30363d] text-xs text-gray-300 hover:text-white transition"
+                  title="Sign out of administrative session"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setLoginModalOpen(true)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-xs text-white font-medium shadow-sm transition"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Admin Login</span>
+              </button>
+            )}
+
             {/* Health indicator */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161b22] border border-[#30363d] text-xs shadow-inner">
               <span className={`w-2 h-2 rounded-full ${systemHealthy ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
@@ -131,6 +207,80 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, systemH
               </button>
             );
           })}
+        </div>
+      )}
+
+      {/* Admin Login Modal */}
+      {loginModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#161b22] border border-[#30363d] rounded-xl max-w-md w-full p-6 shadow-2xl relative">
+            <button
+              onClick={() => {
+                setLoginModalOpen(false);
+                setLoginError(null);
+                setAdminKeyInput('');
+              }}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center">
+                <Lock className="w-5 h-5 text-blue-400" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-white">Administrator Login</h3>
+                <p className="text-xs text-gray-400">Authenticate securely via HttpOnly session cookies</p>
+              </div>
+            </div>
+
+            {loginError && (
+              <div className="mb-4 p-2.5 rounded bg-rose-950/70 border border-rose-800 text-rose-300 text-xs">
+                {loginError}
+              </div>
+            )}
+
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-300 mb-1">
+                  Administrator API Key
+                </label>
+                <input
+                  type="password"
+                  value={adminKeyInput}
+                  onChange={(e) => setAdminKeyInput(e.target.value)}
+                  placeholder="Enter administrator secret key"
+                  className="w-full bg-[#0d1117] border border-[#30363d] rounded-md px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-blue-500"
+                  autoFocus
+                />
+                <p className="text-[11px] text-gray-500 mt-1">
+                  Credentials are authenticated through a backend session and never persisted in localStorage.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginModalOpen(false);
+                    setLoginError(null);
+                    setAdminKeyInput('');
+                  }}
+                  className="px-3 py-1.5 rounded-md text-xs text-gray-400 hover:text-white hover:bg-[#21262d]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={loginLoading || !adminKeyInput.trim()}
+                  className="px-4 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-medium transition"
+                >
+                  {loginLoading ? 'Authenticating...' : 'Sign In'}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </header>
