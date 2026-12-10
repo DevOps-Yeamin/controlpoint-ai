@@ -143,8 +143,44 @@ export const api = {
   }) {
     const res = await fetch(`${API_BASE}/agents`, prepareFetchOptions("POST", {}, data));
     if (!res.ok) {
-      const err = await res.json();
+      const err = await res.json().catch(() => ({}));
       throw new Error(err.detail || "Failed to create agent");
+    }
+    return res.json();
+  },
+
+  async updateAgent(
+    agentId: string,
+    data: {
+      name?: string;
+      role?: string;
+      description?: string;
+      rate_limit_per_minute?: number;
+      is_active?: boolean;
+    }
+  ): Promise<Agent> {
+    const res = await fetch(`${API_BASE}/agents/${encodeURIComponent(agentId)}`, prepareFetchOptions("PUT", {}, data));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to update agent");
+    }
+    return res.json();
+  },
+
+  async revokeAgent(agentId: string): Promise<{ status: string; agent_id: string; is_active: boolean; detail: string }> {
+    const res = await fetch(`${API_BASE}/agents/${encodeURIComponent(agentId)}/revoke`, prepareFetchOptions("POST"));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to revoke agent credentials");
+    }
+    return res.json();
+  },
+
+  async rotateAgentKey(agentId: string): Promise<{ status: string; agent_id: string; new_api_key: string; detail: string }> {
+    const res = await fetch(`${API_BASE}/agents/${encodeURIComponent(agentId)}/rotate-key`, prepareFetchOptions("POST"));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to rotate agent API key");
     }
     return res.json();
   },
@@ -170,10 +206,41 @@ export const api = {
   }) {
     const res = await fetch(`${API_BASE}/policies`, prepareFetchOptions("POST", {}, data));
     if (!res.ok) {
-      const err = await res.json();
+      const err = await res.json().catch(() => ({}));
       throw new Error(err.detail || "Failed to create policy");
     }
     return res.json();
+  },
+
+  async updatePolicy(
+    policyId: string,
+    data: Partial<{
+      name: string;
+      version: string;
+      description: string;
+      target_role: string;
+      target_tool: string;
+      allowed_operations: string[];
+      allowed_fields: string[];
+      denied_fields: string[];
+      default_action: string;
+      is_active: boolean;
+    }>
+  ): Promise<Policy> {
+    const res = await fetch(`${API_BASE}/policies/${encodeURIComponent(policyId)}`, prepareFetchOptions("PUT", {}, data));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to update policy");
+    }
+    return res.json();
+  },
+
+  async deletePolicy(policyId: string): Promise<void> {
+    const res = await fetch(`${API_BASE}/policies/${encodeURIComponent(policyId)}`, prepareFetchOptions("DELETE"));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to delete policy");
+    }
   },
 
   // Security Evaluation & Execution
@@ -246,6 +313,15 @@ export const api = {
     const res = await fetch(`${API_BASE}/benchmark/run`, prepareFetchOptions("POST"));
     if (!res.ok) throw new Error("Failed to execute benchmark suite");
     return res.json();
+  },
+
+  async exportBenchmark(format: "json" | "csv"): Promise<Blob> {
+    const res = await fetch(`${API_BASE}/benchmark/export?format=${format}`, prepareFetchOptions("GET"));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Failed to export benchmark ${format.toUpperCase()}`);
+    }
+    return res.blob();
   },
 
   // NLIP Protocol

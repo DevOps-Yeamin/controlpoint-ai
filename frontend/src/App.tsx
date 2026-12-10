@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Sidebar } from './components/Sidebar';
+import { TopBar } from './components/TopBar';
 import { DashboardView } from './components/DashboardView';
 import { PlaygroundView } from './components/PlaygroundView';
 import { AgentsView } from './components/AgentsView';
@@ -7,15 +8,51 @@ import { PoliciesView } from './components/PoliciesView';
 import { AuditLogsView } from './components/AuditLogsView';
 import { BenchmarkView } from './components/BenchmarkView';
 import { NLIPView } from './components/NLIPView';
+import { ToastContainer, ToastMessage } from './components/ui/Toast';
+import { ThemeProvider } from './context/ThemeContext';
 import { api } from './services/api';
 import { SessionStatus } from './types';
-import { Shield, ExternalLink } from 'lucide-react';
 
-export const App: React.FC = () => {
+const SIDEBAR_COLLAPSE_KEY = 'cp_sidebar_collapsed';
+
+const AppShell: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [systemHealthy, setSystemHealthy] = useState<boolean>(true);
   const [session, setSession] = useState<SessionStatus>({ authenticated: false, role: 'anonymous' });
   const [loginModalOpen, setLoginModalOpen] = useState<boolean>(false);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const toggleSidebarCollapse = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_COLLAPSE_KEY, String(next));
+      } catch {
+        // Ignored
+      }
+      return next;
+    });
+  };
+
+  const addToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev, { ...toast, id }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 5000);
+  }, []);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
 
   const checkSession = async () => {
     try {
@@ -31,7 +68,7 @@ export const App: React.FC = () => {
       try {
         const res = await api.getHealth();
         setSystemHealthy(res.status === 'healthy');
-      } catch (err) {
+      } catch {
         setSystemHealthy(false);
       }
     };
@@ -44,77 +81,103 @@ export const App: React.FC = () => {
   const handleLoginSuccess = (newSession: SessionStatus) => {
     setSession(newSession);
     setLoginModalOpen(false);
+    addToast({
+      type: 'success',
+      title: 'Administrator session active',
+      description: 'Authenticated via HttpOnly cookie with CSRF protection.'
+    });
   };
 
   const handleLogout = () => {
     setSession({ authenticated: false, role: 'anonymous' });
+    addToast({
+      type: 'info',
+      title: 'Signed out',
+      description: 'Administrative session has been terminated.'
+    });
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-[#e6edf3] flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Navigation Header */}
-      <Navbar
+    <div className="min-h-screen bg-[var(--cp-bg)] text-[var(--cp-text)] flex font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--cp-accent)] focus:text-white focus:rounded-md focus:text-xs focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
+      <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={toggleSidebarCollapse}
         systemHealthy={systemHealthy}
-        session={session}
-        loginModalOpen={loginModalOpen}
-        setLoginModalOpen={setLoginModalOpen}
-        onLoginSuccess={handleLoginSuccess}
-        onLogout={handleLogout}
       />
 
-      {/* Main Content View */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {activeTab === 'dashboard' && (
-          <DashboardView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
-        )}
-        {activeTab === 'playground' && <PlaygroundView />}
-        {activeTab === 'agents' && (
-          <AgentsView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
-        )}
-        {activeTab === 'policies' && (
-          <PoliciesView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
-        )}
-        {activeTab === 'audit' && (
-          <AuditLogsView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
-        )}
-        {activeTab === 'benchmarks' && (
-          <BenchmarkView session={session} onRequestLogin={() => setLoginModalOpen(true)} />
-        )}
-        {activeTab === 'nlip' && <NLIPView />}
-      </main>
+      <div className="flex-1 flex flex-col min-w-0">
+        <TopBar
+          activeTab={activeTab}
+          systemHealthy={systemHealthy}
+          session={session}
+          loginModalOpen={loginModalOpen}
+          setLoginModalOpen={setLoginModalOpen}
+          onLoginSuccess={handleLoginSuccess}
+          onLogout={handleLogout}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
 
-      {/* Enterprise Cyber Security Footer */}
-      <footer className="border-t border-[#21262d] bg-[#0d1117] py-6 text-xs text-gray-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Shield className="w-4 h-4 text-blue-500 flex-shrink-0" />
-            <span className="font-bold text-white">ControlPoint-AI</span>
-            <span className="text-gray-600">—</span>
-            <span className="font-semibold text-white">IndustrySphere AI</span>
-            <span className="text-gray-500">•</span>
-            <span className="italic text-gray-300">Control What Your AI Agents Can Do.</span>
-          </div>
+        <main id="main-content" className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-6">
+          {activeTab === 'dashboard' && (
+            <DashboardView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onNavigate={setActiveTab}
+            />
+          )}
+          {activeTab === 'playground' && <PlaygroundView onToast={addToast} />}
+          {activeTab === 'agents' && (
+            <AgentsView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onToast={addToast}
+            />
+          )}
+          {activeTab === 'policies' && (
+            <PoliciesView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onToast={addToast}
+            />
+          )}
+          {activeTab === 'audit' && (
+            <AuditLogsView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onToast={addToast}
+            />
+          )}
+          {activeTab === 'benchmarks' && (
+            <BenchmarkView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onToast={addToast}
+            />
+          )}
+          {activeTab === 'nlip' && <NLIPView onToast={addToast} />}
+        </main>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-gray-500 font-mono text-[11px]">
-            <span>Type-3 Security Extension</span>
-            <span>•</span>
-            <span>Apache-2.0 License</span>
-            <span>•</span>
-            <a 
-              href="/docs" 
-              target="_blank" 
-              rel="noreferrer"
-              className="text-blue-400 hover:text-blue-300 flex items-center gap-1 transition-colors"
-            >
-              OpenAPI Docs <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
-      </footer>
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 };
+
+export const App: React.FC = () => (
+  <ThemeProvider>
+    <AppShell />
+  </ThemeProvider>
+);
 
 export default App;

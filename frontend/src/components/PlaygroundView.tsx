@@ -1,21 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Play, 
-  Search, 
-  ShieldAlert, 
-  ShieldCheck, 
-  EyeOff, 
-  Gauge, 
-  Key, 
-  Database, 
-  Layers, 
-  Check, 
-  Clock, 
+import {
+  Play,
+  Search,
+  Key,
+  Database,
+  Layers,
+  Check,
+  Clock,
   Hash,
-  AlertTriangle
+  AlertTriangle,
+  ShieldCheck,
+  Copy
 } from 'lucide-react';
 import { api } from '../services/api';
 import { SecurityExecuteResponse } from '../types';
+import { PageHeader } from './ui/PageHeader';
+import { DecisionBadge } from './ui/DecisionBadge';
+import { ToastMessage } from './ui/Toast';
 
 interface AgentPreset {
   id: string;
@@ -27,52 +28,57 @@ interface AgentPreset {
 
 const AGENT_PRESETS: AgentPreset[] = [
   {
-    id: "hr-agent-01",
-    name: "HR Specialist Agent",
-    role: "HR Specialist",
-    apiKey: "",
-    defaultFields: ["name", "attendance"]
+    id: 'hr-agent-01',
+    name: 'HR Specialist Agent',
+    role: 'HR Specialist',
+    apiKey: '',
+    defaultFields: ['name', 'attendance']
   },
   {
-    id: "finance-agent-01",
-    name: "Finance Operations Agent",
-    role: "Financial Analyst",
-    apiKey: "",
-    defaultFields: ["name", "salary"]
+    id: 'finance-agent-01',
+    name: 'Finance Operations Agent',
+    role: 'Financial Analyst',
+    apiKey: '',
+    defaultFields: ['name', 'salary']
   },
   {
-    id: "guest-agent-01",
-    name: "Guest Directory Agent",
-    role: "External Guest",
-    apiKey: "",
-    defaultFields: ["name", "department"]
+    id: 'guest-agent-01',
+    name: 'Guest Directory Agent',
+    role: 'External Guest',
+    apiKey: '',
+    defaultFields: ['name', 'department']
   }
 ];
 
 const AVAILABLE_FIELDS = [
-  "employee_id",
-  "name",
-  "email",
-  "department",
-  "attendance",
-  "salary",
-  "national_id"
+  'employee_id',
+  'name',
+  'email',
+  'department',
+  'attendance',
+  'salary',
+  'national_id'
 ];
 
-export const PlaygroundView: React.FC = () => {
+interface PlaygroundViewProps {
+  onToast?: (toast: Omit<ToastMessage, 'id'>) => void;
+}
+
+export const PlaygroundView: React.FC<PlaygroundViewProps> = ({ onToast }) => {
   const [presets, setPresets] = useState<AgentPreset[]>(AGENT_PRESETS);
-  const [selectedPreset, setSelectedPreset] = useState<string>("hr-agent-01");
-  const [agentId, setAgentId] = useState<string>("hr-agent-01");
-  const [apiKey, setApiKey] = useState<string>("");
-  const [toolName, setToolName] = useState<string>("employee_directory");
-  const [operation, setOperation] = useState<string>("read");
-  const [selectedFields, setSelectedFields] = useState<string[]>(["name", "attendance"]);
+  const [selectedPreset, setSelectedPreset] = useState<string>('hr-agent-01');
+  const [agentId, setAgentId] = useState<string>('hr-agent-01');
+  const [apiKey, setApiKey] = useState<string>('');
+  const [toolName, setToolName] = useState<string>('employee_directory');
+  const [operation, setOperation] = useState<string>('read');
+  const [selectedFields, setSelectedFields] = useState<string[]>(['name', 'attendance']);
   const [simulateToolLeak, setSimulateToolLeak] = useState<boolean>(false);
-  const [departmentFilter, setDepartmentFilter] = useState<string>("Engineering");
+  const [departmentFilter] = useState<string>('Engineering');
 
   const [loading, setLoading] = useState<boolean>(false);
   const [result, setResult] = useState<SecurityExecuteResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copiedPayload, setCopiedPayload] = useState<boolean>(false);
 
   useEffect(() => {
     const loadPresets = async () => {
@@ -83,11 +89,11 @@ export const PlaygroundView: React.FC = () => {
             id: p.id,
             name: p.name,
             role: p.role,
-            apiKey: p.api_key || "",
+            apiKey: p.api_key || '',
             defaultFields: p.default_fields
           }));
           setPresets(mapped);
-          const defaultP = mapped.find(p => p.id === "hr-agent-01") || mapped[0];
+          const defaultP = mapped.find((p) => p.id === 'hr-agent-01') || mapped[0];
           if (defaultP) {
             setAgentId(defaultP.id);
             setApiKey(defaultP.apiKey);
@@ -95,14 +101,14 @@ export const PlaygroundView: React.FC = () => {
           }
         }
       } catch {
-        // Fallback to initial blank presets
+        // Fallback to blank presets
       }
     };
     loadPresets();
   }, []);
 
   const handleSelectPreset = (presetId: string) => {
-    const preset = presets.find(p => p.id === presetId);
+    const preset = presets.find((p) => p.id === presetId);
     if (preset) {
       setSelectedPreset(preset.id);
       setAgentId(preset.id);
@@ -113,7 +119,7 @@ export const PlaygroundView: React.FC = () => {
 
   const toggleField = (field: string) => {
     if (selectedFields.includes(field)) {
-      setSelectedFields(selectedFields.filter(f => f !== field));
+      setSelectedFields(selectedFields.filter((f) => f !== field));
     } else {
       setSelectedFields([...selectedFields, field]);
     }
@@ -125,22 +131,20 @@ export const PlaygroundView: React.FC = () => {
       setError(null);
       setResult(null);
 
-      const payload = {
+      const res = await api.executeTool({
         agent_id: agentId,
         api_key: apiKey,
         tool_name: toolName,
-        operation: operation,
+        operation,
         requested_fields: selectedFields,
         parameters: {
           department: departmentFilter,
           force_leak: simulateToolLeak
         }
-      };
-
-      const res = await api.executeTool(payload);
+      });
       setResult(res);
     } catch (err: any) {
-      setError(err.message || "Execution failed");
+      setError(err.message || 'Execution failed');
     } finally {
       setLoading(false);
     }
@@ -152,18 +156,16 @@ export const PlaygroundView: React.FC = () => {
       setError(null);
       setResult(null);
 
-      const payload = {
+      const res = await api.evaluateTool({
         agent_id: agentId,
         api_key: apiKey,
         tool_name: toolName,
-        operation: operation,
+        operation,
         requested_fields: selectedFields,
         parameters: {
           department: departmentFilter
         }
-      };
-
-      const res = await api.evaluateTool(payload);
+      });
       setResult({
         decision: res.decision,
         allowed: res.allowed,
@@ -177,102 +179,134 @@ export const PlaygroundView: React.FC = () => {
         execution_time_ms: 1.2
       });
     } catch (err: any) {
-      setError(err.message || "Evaluation failed");
+      setError(err.message || 'Evaluation failed');
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div className="space-y-6">
-      {/* Title */}
-      <div className="border-b border-[#21262d] pb-4">
-        <h1 className="text-2xl font-bold text-white tracking-tight">Security Engine Playground</h1>
-        <p className="text-sm text-gray-400">
-          Simulate real autonomous agent tool requests against ControlPoint-AI's Type-3 Security Enforcement Engine
-        </p>
-      </div>
+  const copyPayload = () => {
+    if (!result?.enforced_data) return;
+    navigator.clipboard.writeText(JSON.stringify(result.enforced_data, null, 2));
+    setCopiedPayload(true);
+    onToast?.({ type: 'info', title: 'Response payload copied to clipboard' });
+    setTimeout(() => setCopiedPayload(false), 1500);
+  };
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  const bannerStyle = (decision: string): React.CSSProperties => {
+    if (decision === 'ALLOW') {
+      return { backgroundColor: 'var(--cp-success-bg)', borderColor: 'var(--cp-success-border)' };
+    }
+    if (decision === 'DENY') {
+      return { backgroundColor: 'var(--cp-danger-bg)', borderColor: 'var(--cp-danger-border)' };
+    }
+    if (decision === 'REDACT') {
+      return { backgroundColor: 'var(--cp-warning-bg)', borderColor: 'var(--cp-warning-border)' };
+    }
+    return { backgroundColor: 'var(--cp-purple-bg)', borderColor: 'var(--cp-purple-border)' };
+  };
+
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        title="Security Engine Playground"
+        description="Simulate autonomous agent tool requests against ControlPoint-AI's Type-3 Security Enforcement Engine"
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Request Configuration Panel */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-gray-200 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-blue-400" />
-              1. Select Agent Identity
+        <div className="lg:col-span-5 space-y-4">
+          <div className="bg-[var(--cp-surface)] border border-[var(--cp-border)] rounded-lg p-4 space-y-4 shadow-[var(--cp-shadow-sm)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--cp-text-secondary)] flex items-center gap-2">
+              <Layers className="w-3.5 h-3.5 text-[var(--cp-accent-text)]" aria-hidden="true" />
+              1. Agent Identity & Credentials
             </h2>
 
-            {/* Agent Presets */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {presets.map((p) => (
                 <button
                   key={p.id}
+                  type="button"
                   onClick={() => handleSelectPreset(p.id)}
-                  className={`p-2.5 rounded text-left border text-xs transition ${
+                  className={`p-2.5 rounded-md text-left border text-xs transition cursor-pointer ${
                     selectedPreset === p.id
-                      ? 'bg-blue-600/20 border-blue-500 text-white font-medium'
-                      : 'bg-[#0d1117] border-[#30363d] text-gray-400 hover:border-gray-500'
+                      ? 'bg-[var(--cp-accent-soft)] border-[var(--cp-accent-border)] text-[var(--cp-text)] font-medium'
+                      : 'bg-[var(--cp-surface-2)] border-[var(--cp-border)] text-[var(--cp-text-secondary)] hover:border-[var(--cp-border-strong)]'
                   }`}
                 >
-                  <div className="font-semibold">{p.name.split(" ")[0]} Agent</div>
-                  <div className="text-[10px] text-gray-400">{p.role}</div>
+                  <div className="font-semibold text-[11px] leading-tight">{p.name.split(' ')[0]}</div>
+                  <div className="text-[10px] text-[var(--cp-text-muted)] mt-0.5 leading-tight">{p.role}</div>
                 </button>
               ))}
             </div>
 
-            {/* Agent ID & Key */}
-            <div className="space-y-3 pt-2">
+            <div className="space-y-3 pt-1">
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Agent Identifier</label>
+                <label htmlFor="pg-agent-id" className="block text-xs font-medium text-[var(--cp-text-secondary)] mb-1">
+                  Agent Identifier
+                </label>
                 <input
+                  id="pg-agent-id"
                   type="text"
                   value={agentId}
                   onChange={(e) => setAgentId(e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#30363d] rounded px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[var(--cp-surface-2)] border border-[var(--cp-border-strong)] rounded-md px-3 py-1.5 text-xs text-[var(--cp-text)] font-mono focus:outline-none focus:border-[var(--cp-accent)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1 flex items-center justify-between">
-                  <span>Cryptographic API Key (Identity Proof)</span>
-                  <Key className="w-3.5 h-3.5 text-amber-400" />
+                <label
+                  htmlFor="pg-api-key"
+                  className="text-xs font-medium text-[var(--cp-text-secondary)] mb-1 flex items-center justify-between"
+                >
+                  <span>Cryptographic API Key</span>
+                  <Key className="w-3.5 h-3.5" style={{ color: 'var(--cp-warning-text)' }} aria-hidden="true" />
                 </label>
                 <input
+                  id="pg-api-key"
                   type="password"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#30363d] rounded px-3 py-1.5 text-xs text-amber-300 font-mono focus:outline-none focus:border-amber-500"
+                  placeholder="Enter agent API key"
+                  className="w-full bg-[var(--cp-surface-2)] border border-[var(--cp-border-strong)] rounded-md px-3 py-1.5 text-xs text-[var(--cp-text)] font-mono focus:outline-none focus:border-[var(--cp-accent)]"
                 />
-                <span className="text-[10px] text-gray-500 mt-1 block">
-                  Never trusts user-supplied agent_id without secret verification.
-                </span>
+                <p className="text-[11px] text-[var(--cp-text-muted)] mt-1">
+                  {apiKey
+                    ? 'Demo agent key loaded. Server validates salted SHA-256 credential hash.'
+                    : 'Fail-closed mode: enter a valid agent API key (issue or rotate one under AI Agents) to execute.'}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Tool & Operation */}
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-gray-200 flex items-center gap-2">
-              <Database className="w-4 h-4 text-indigo-400" />
-              2. Target Tool & Operation
+          <div className="bg-[var(--cp-surface)] border border-[var(--cp-border)] rounded-lg p-4 space-y-4 shadow-[var(--cp-shadow-sm)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--cp-text-secondary)] flex items-center gap-2">
+              <Database className="w-3.5 h-3.5 text-[var(--cp-accent-text)]" aria-hidden="true" />
+              2. Target Tool & Requested Scope
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Tool Name</label>
+                <label htmlFor="pg-tool" className="block text-xs font-medium text-[var(--cp-text-secondary)] mb-1">
+                  Tool Name
+                </label>
                 <input
+                  id="pg-tool"
                   type="text"
                   value={toolName}
                   onChange={(e) => setToolName(e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#30363d] rounded px-3 py-1.5 text-xs text-blue-400 font-mono"
+                  className="w-full bg-[var(--cp-surface-2)] border border-[var(--cp-border-strong)] rounded-md px-3 py-1.5 text-xs text-[var(--cp-accent-text)] font-mono focus:outline-none focus:border-[var(--cp-accent)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Operation</label>
+                <label htmlFor="pg-op" className="block text-xs font-medium text-[var(--cp-text-secondary)] mb-1">
+                  Operation
+                </label>
                 <select
+                  id="pg-op"
                   value={operation}
                   onChange={(e) => setOperation(e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#30363d] rounded px-3 py-1.5 text-xs text-white"
+                  className="w-full bg-[var(--cp-surface-2)] border border-[var(--cp-border-strong)] rounded-md px-3 py-1.5 text-xs text-[var(--cp-text)] focus:outline-none focus:border-[var(--cp-accent)]"
                 >
                   <option value="read">read</option>
                   <option value="query">query</option>
@@ -282,69 +316,91 @@ export const PlaygroundView: React.FC = () => {
               </div>
             </div>
 
-            {/* Requested Data Fields */}
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-2">
+              <span className="block text-xs font-medium text-[var(--cp-text-secondary)] mb-2">
                 Requested Data Fields ({selectedFields.length} selected)
-              </label>
+              </span>
               <div className="flex flex-wrap gap-1.5">
                 {AVAILABLE_FIELDS.map((field) => {
                   const isSelected = selectedFields.includes(field);
-                  const isSensitive = ["salary", "national_id"].includes(field);
+                  const isSensitive = ['salary', 'national_id'].includes(field);
                   return (
                     <button
                       key={field}
+                      type="button"
                       onClick={() => toggleField(field)}
-                      className={`px-2.5 py-1 rounded text-xs font-mono transition flex items-center gap-1 border ${
+                      style={
                         isSelected
                           ? isSensitive
-                            ? 'bg-rose-950/70 border-rose-600 text-rose-300'
-                            : 'bg-blue-900/40 border-blue-500 text-blue-300'
-                          : 'bg-[#0d1117] border-[#30363d] text-gray-400 hover:border-gray-500'
+                            ? {
+                                backgroundColor: 'var(--cp-danger-bg)',
+                                borderColor: 'var(--cp-danger-border)',
+                                color: 'var(--cp-danger-text)'
+                              }
+                            : {
+                                backgroundColor: 'var(--cp-accent-soft)',
+                                borderColor: 'var(--cp-accent-border)',
+                                color: 'var(--cp-accent-text)'
+                              }
+                          : undefined
+                      }
+                      className={`px-2 py-1 rounded text-xs font-mono transition inline-flex items-center gap-1 border cursor-pointer ${
+                        isSelected
+                          ? ''
+                          : 'bg-[var(--cp-surface-2)] border-[var(--cp-border)] text-[var(--cp-text-secondary)] hover:border-[var(--cp-border-strong)]'
                       }`}
                     >
-                      {isSelected && <Check className="w-3 h-3" />}
-                      {field}
-                      {isSensitive && <span className="text-[9px] text-rose-400 font-bold ml-0.5">SENSITIVE</span>}
+                      {isSelected && <Check className="w-3 h-3" aria-hidden="true" />}
+                      <span>{field}</span>
+                      {isSensitive && (
+                        <span className="text-[9px] font-bold" style={{ color: 'var(--cp-danger-text)' }}>
+                          PII
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Tool Leak Simulation */}
-            <div className="pt-2 border-t border-[#21262d]">
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="pt-3 border-t border-[var(--cp-border)]">
+              <label className="flex items-start gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={simulateToolLeak}
                   onChange={(e) => setSimulateToolLeak(e.target.checked)}
-                  className="rounded bg-[#0d1117] border-[#30363d] text-blue-600 focus:ring-0"
+                  className="mt-0.5 rounded border-[var(--cp-border-strong)]"
                 />
-                <span className="text-xs text-amber-300 font-medium flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
-                  Simulate Insecure External Tool Leak (Scenario 8)
-                </span>
+                <div>
+                  <span
+                    className="text-xs font-medium flex items-center gap-1.5"
+                    style={{ color: 'var(--cp-warning-text)' }}
+                  >
+                    <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                    Simulate Insecure External Tool Leak
+                  </span>
+                  <p className="text-[11px] text-[var(--cp-text-muted)] mt-0.5 leading-relaxed">
+                    Simulates a downstream tool returning unrequested sensitive fields (salary, national_id) to test outbound response redaction.
+                  </p>
+                </div>
               </label>
-              <p className="text-[10px] text-gray-500 mt-1 pl-5">
-                Simulates tool returning unrequested sensitive fields (e.g. salary, national_id); tests outbound response inspection.
-              </p>
             </div>
 
-            {/* Action Buttons */}
-            <div className="pt-2 flex gap-3">
+            <div className="pt-1 flex gap-2.5">
               <button
+                type="button"
                 onClick={handleExecute}
                 disabled={loading}
-                className="flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs transition shadow-lg shadow-blue-500/20"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-4 rounded-md bg-[var(--cp-accent)] hover:bg-[var(--cp-accent-hover)] disabled:opacity-50 text-white font-semibold text-xs transition cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                {loading ? 'Evaluating & Executing...' : 'Execute Tool (Enforce Policy)'}
+                <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                {loading ? 'Evaluating...' : 'Execute Tool'}
               </button>
               <button
+                type="button"
                 onClick={handleDryRun}
                 disabled={loading}
-                className="py-2 px-3 rounded-md bg-[#21262d] hover:bg-[#30363d] text-gray-300 text-xs font-medium border border-[#30363d]"
+                className="py-2 px-3.5 rounded-md bg-[var(--cp-surface-2)] hover:bg-[var(--cp-surface-hover)] disabled:opacity-50 text-[var(--cp-text-secondary)] hover:text-[var(--cp-text)] text-xs font-medium border border-[var(--cp-border)] cursor-pointer"
               >
                 Dry Run
               </button>
@@ -352,23 +408,23 @@ export const PlaygroundView: React.FC = () => {
           </div>
         </div>
 
-        {/* Real-time Response & Enforcement Inspection Panel */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-5 min-h-[500px] flex flex-col">
-            <div className="flex items-center justify-between border-b border-[#21262d] pb-3 mb-4">
-              <h2 className="text-sm font-semibold text-gray-200 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        {/* Enforcement Inspection Panel */}
+        <div className="lg:col-span-7">
+          <div className="bg-[var(--cp-surface)] border border-[var(--cp-border)] rounded-lg p-4 flex flex-col shadow-[var(--cp-shadow-sm)]">
+            <div className="flex items-center justify-between border-b border-[var(--cp-border)] pb-3 mb-4">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--cp-text-secondary)] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4" style={{ color: 'var(--cp-success-text)' }} aria-hidden="true" />
                 Deterministic Enforcement Output
               </h2>
               {result && (
-                <div className="flex items-center gap-3 text-xs text-gray-400">
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-gray-500" />
+                <div className="flex items-center gap-3 text-xs text-[var(--cp-text-secondary)]">
+                  <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                    <Clock className="w-3.5 h-3.5 text-[var(--cp-text-muted)]" aria-hidden="true" />
                     {result.execution_time_ms} ms
                   </span>
-                  {result.audit_entry_hash && (
-                    <span className="flex items-center gap-1 font-mono text-[11px] text-blue-400" title={result.audit_entry_hash}>
-                      <Hash className="w-3.5 h-3.5" />
+                  {result.audit_log_id !== undefined && (
+                    <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[11px] text-[var(--cp-accent-text)]">
+                      <Hash className="w-3.5 h-3.5" aria-hidden="true" />
                       Block #{result.audit_log_id}
                     </span>
                   )}
@@ -377,59 +433,67 @@ export const PlaygroundView: React.FC = () => {
             </div>
 
             {error && (
-              <div className="p-4 rounded-md bg-rose-950/50 border border-rose-800 text-rose-300 text-xs mb-4">
+              <div
+                role="alert"
+                style={{
+                  backgroundColor: 'var(--cp-danger-bg)',
+                  borderColor: 'var(--cp-danger-border)',
+                  color: 'var(--cp-danger-text)'
+                }}
+                className="p-3 rounded-md border text-xs mb-4"
+              >
                 <strong>Error:</strong> {error}
               </div>
             )}
 
             {!result && !error && (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-gray-500">
-                <Search className="w-12 h-12 text-gray-600 mb-3" />
-                <h3 className="text-sm font-medium text-gray-300">Awaiting Tool-Call Request</h3>
-                <p className="text-xs text-gray-500 max-w-sm mt-1">
-                  Configure the agent parameters on the left and click "Execute Tool" to see real Type-3 policy evaluation and selective redaction.
+              <div className="flex-1 flex flex-col items-center justify-center text-center py-16 px-8">
+                <div className="w-10 h-10 rounded-lg bg-[var(--cp-surface-2)] border border-[var(--cp-border)] flex items-center justify-center mb-3">
+                  <Search className="w-4 h-4 text-[var(--cp-text-muted)]" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm font-semibold text-[var(--cp-text)]">Awaiting Tool-Call Request</h3>
+                <p className="text-xs text-[var(--cp-text-secondary)] max-w-sm mt-1 leading-relaxed">
+                  Select an agent preset on the left and click &ldquo;Execute Tool&rdquo; to inspect Type-3 policy evaluation, field redaction, and SHA-256 audit chaining.
                 </p>
               </div>
             )}
 
             {result && (
               <div className="space-y-4 flex-1">
-                {/* Decision Banner */}
-                <div className={`p-4 rounded-lg border flex items-start justify-between ${
-                  result.decision === 'ALLOW' ? 'bg-emerald-950/40 border-emerald-800/80 text-emerald-300' :
-                  result.decision === 'DENY' ? 'bg-rose-950/40 border-rose-800/80 text-rose-300' :
-                  result.decision === 'REDACT' ? 'bg-amber-950/40 border-amber-800/80 text-amber-300' :
-                  'bg-purple-950/40 border-purple-800/80 text-purple-300'
-                }`}>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-xs uppercase font-extrabold px-2.5 py-0.5 rounded bg-black/40 border border-current">
-                        {result.decision}
-                      </span>
-                      <span className="text-xs font-semibold">
+                <div style={bannerStyle(result.decision)} className="p-3.5 rounded-md border">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <DecisionBadge decision={result.decision} size="md" />
+                      <span className="text-xs font-semibold text-[var(--cp-text)]">
                         {result.allowed ? 'Execution Permitted' : 'Execution Prevented'}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-300 mt-2">{result.reason}</p>
+                    <span className="text-[11px] font-mono text-[var(--cp-text-secondary)]">
+                      {result.agent_id} → {result.tool_name}
+                    </span>
                   </div>
-
-                  <div className="text-right">
-                    {result.decision === 'ALLOW' && <ShieldCheck className="w-8 h-8 text-emerald-400" />}
-                    {result.decision === 'DENY' && <ShieldAlert className="w-8 h-8 text-rose-400" />}
-                    {result.decision === 'REDACT' && <EyeOff className="w-8 h-8 text-amber-400" />}
-                    {result.decision === 'THROTTLE' && <Gauge className="w-8 h-8 text-purple-400" />}
-                  </div>
+                  <p className="text-xs text-[var(--cp-text)] mt-2 leading-relaxed">{result.reason}</p>
                 </div>
 
-                {/* Field-level Redaction Details */}
                 {result.redacted_fields && result.redacted_fields.length > 0 && (
-                  <div className="p-3 bg-[#0d1117] rounded border border-amber-900/50 text-xs">
-                    <span className="text-amber-400 font-semibold block mb-1">
-                      Selective Field Redactions Applied:
+                  <div
+                    style={{ borderColor: 'var(--cp-warning-border)' }}
+                    className="p-3 bg-[var(--cp-surface-2)] rounded-md border text-xs"
+                  >
+                    <span className="font-semibold block mb-1.5" style={{ color: 'var(--cp-warning-text)' }}>
+                      Selective Field Redactions Applied
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {result.redacted_fields.map((f) => (
-                        <span key={f} className="px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 font-mono text-[11px] border border-amber-800/60">
+                        <span
+                          key={f}
+                          style={{
+                            backgroundColor: 'var(--cp-warning-bg)',
+                            color: 'var(--cp-warning-text)',
+                            borderColor: 'var(--cp-warning-border)'
+                          }}
+                          className="px-2 py-0.5 rounded font-mono text-[11px] border"
+                        >
                           {f}: [REDACTED: SENSITIVE_FIELD]
                         </span>
                       ))}
@@ -437,30 +501,48 @@ export const PlaygroundView: React.FC = () => {
                   </div>
                 )}
 
-                {/* Sanitized Tool Data Payload */}
                 <div>
-                  <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
-                    <span>Enforced Response Payload</span>
-                    <span className="font-mono">{result.raw_result_count} records returned</span>
+                  <div className="flex items-center justify-between text-xs text-[var(--cp-text-secondary)] mb-1.5">
+                    <span className="font-medium text-[var(--cp-text)]">Enforced Response Payload</span>
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono tabular-nums text-[11px]">
+                        {result.raw_result_count} records returned
+                      </span>
+                      {result.enforced_data && (
+                        <button
+                          type="button"
+                          onClick={copyPayload}
+                          className="inline-flex items-center gap-1 text-[11px] text-[var(--cp-text-secondary)] hover:text-[var(--cp-text)] cursor-pointer"
+                        >
+                          {copiedPayload ? (
+                            <Check className="w-3 h-3" style={{ color: 'var(--cp-success-text)' }} />
+                          ) : (
+                            <Copy className="w-3 h-3" />
+                          )}
+                          Copy
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <pre className="bg-[#0d1117] border border-[#21262d] rounded-md p-3 text-xs font-mono text-gray-300 overflow-x-auto max-h-72">
-                    {result.enforced_data 
+                  <pre className="bg-[var(--cp-surface-2)] border border-[var(--cp-border)] rounded-md p-3.5 text-xs font-mono text-[var(--cp-text)] overflow-x-auto max-h-72">
+                    {result.enforced_data
                       ? JSON.stringify(result.enforced_data, null, 2)
-                      : '// No payload returned: Tool execution was strictly blocked by security policy'}
+                      : '// No payload returned: Tool execution was blocked or dry-run only'}
                   </pre>
                 </div>
 
-                {/* Audit Hash Proof */}
                 {result.audit_entry_hash && (
-                  <div className="p-3 rounded bg-[#0d1117] border border-[#21262d] text-xs space-y-1">
-                    <div className="text-gray-400 flex items-center justify-between">
-                      <span className="flex items-center gap-1 text-gray-300 font-semibold">
-                        <Hash className="w-3.5 h-3.5 text-blue-400" />
+                  <div className="p-3 rounded-md bg-[var(--cp-surface-2)] border border-[var(--cp-border)] text-xs space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-[var(--cp-text)] font-semibold">
+                        <Hash className="w-3.5 h-3.5 text-[var(--cp-accent-text)]" aria-hidden="true" />
                         Tamper-Evident SHA-256 Audit Proof
                       </span>
-                      <span className="text-emerald-400 font-mono text-[10px]">Chained Block #{result.audit_log_id}</span>
+                      <span className="font-mono tabular-nums text-[10px]" style={{ color: 'var(--cp-success-text)' }}>
+                        Chained Block #{result.audit_log_id}
+                      </span>
                     </div>
-                    <div className="font-mono text-gray-400 text-[11px] break-all">
+                    <div className="font-mono text-[var(--cp-text-secondary)] text-[11px] break-all">
                       {result.audit_entry_hash}
                     </div>
                   </div>
