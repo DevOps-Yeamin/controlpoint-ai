@@ -5,5 +5,6 @@ pydantic-settings>=2.5.0
 sqlalchemy>=2.0.30
 pytest>=8.0.0
 httpx>=0.27.0
+mcp>=2.0.0
 nlip-sdk>=0.1.3
 python-dotenv>=1.0.0

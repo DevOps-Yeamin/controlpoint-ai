@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" fill="none">
+  <rect width="1280" height="860" fill="#0B0F17"/>
+  <g id="Sidebar">
+    <rect width="240" height="860" fill="#0D121D"/>
+    <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+    <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+    <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+    <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text><rect x="10" y="92" width="220" height="30" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/><text x="36" y="111" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text><text x="36" y="143" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text><text x="18" y="170" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text><text x="36" y="201" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text><text x="36" y="233" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text><text x="18" y="260" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text><text x="36" y="291" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text><text x="36" y="323" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text><text x="36" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+    <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+    <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+    <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+  </g>
+  <g id="TopBar" transform="translate(240, 0)">
+    <rect width="1040" height="56" fill="#111827"/>
+    <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Monitoring  /</text>
+    <text x="236" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Admin Sign In</text>
+    <rect x="800" y="13" width="84" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="824" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+    
+      <rect x="896" y="13" width="120" height="30" rx="6" fill="#3B82F6"/>
+      <text x="916" y="32" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Admin Sign In</text>
+  </g>
+  <g id="Main" transform="translate(264, 78)">
+    
+    <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Security Operations Overview</text>
+    <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Deterministic policy enforcement telemetry, agent posture, and cryptographic audit integrity</text>
+    <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B"/>
+
+    <!-- AuthBarrier Card -->
+    <rect x="216" y="110" width="560" height="210" rx="8" fill="#111827" stroke="#1E293B"/>
+    <rect x="476" y="138" width="40" height="40" rx="8" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.32"/>
+    <text x="496" y="204" text-anchor="middle" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="14" font-weight="600">Security Dashboard Authentication Required</text>
+    <text x="496" y="226" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Administrative credentials are required to inspect live telemetry, agents, policies, and audit chains.</text>
+    <rect x="406" y="254" width="180" height="36" rx="6" fill="#3B82F6"/>
+    <text x="496" y="277" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Sign In as Administrator</text>
+
+    <!-- Sign-In Modal Preview -->
+    <rect x="276" y="360" width="440" height="248" rx="8" fill="#111827" stroke="#334155"/>
+    <text x="300" y="392" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="14" font-weight="600">Administrator Sign In</text>
+    <text x="300" y="410" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Authenticate securely via HttpOnly, SameSite session cookies</text>
+    <text x="300" y="446" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12" font-weight="500">Administrator API Key</text>
+    <rect x="300" y="456" width="392" height="36" rx="6" fill="#0D131F" stroke="#334155"/>
+    <text x="312" y="478" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">••••••••••••••••••••••••••••••••</text>
+    <text x="300" y="510" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Verified server-side with constant-time HMAC. Never stored in localStorage.</text>
+    <line x1="300" y1="534" x2="692" y2="534" stroke="#1E293B"/>
+    <rect x="528" y="550" width="74" height="32" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="546" y="570" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Cancel</text>
+    <rect x="612" y="550" width="80" height="32" rx="6" fill="#3B82F6"/>
+    <text x="632" y="570" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Sign In</text>
+
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" fill="none">
+  <rect width="1280" height="860" fill="#0B0F17"/>
+  <g id="Sidebar">
+    <rect width="240" height="860" fill="#0D121D"/>
+    <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+    <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+    <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+    <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text><text x="36" y="111" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text><text x="36" y="143" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text><text x="18" y="170" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text><text x="36" y="201" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text><text x="36" y="233" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text><text x="18" y="260" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text><text x="36" y="291" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text><rect x="10" y="304" width="220" height="30" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/><text x="36" y="323" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text><text x="36" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+    <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+    <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+    <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+  </g>
+  <g id="TopBar" transform="translate(240, 0)">
+    <rect width="1040" height="56" fill="#111827"/>
+    <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Testing &amp; Protocol  /</text>
+    <text x="236" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Evaluation Suite</text>
+    <rect x="738" y="13" width="84" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="762" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+    
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="952" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+  </g>
+  <g id="Main" transform="translate(264, 78)">
+    
+    <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Evaluation &amp; Benchmarking Suite</text>
+    <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Automated test harness executing 15 synthetic HR security attack scenarios across three baseline architectures</text>
+    <rect x="652" y="4" width="94" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+    <text x="668" y="23" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Export CSV</text>
+    <rect x="756" y="4" width="98" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+    <text x="772" y="23" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Export JSON</text>
+    <rect x="864" y="4" width="128" height="30" rx="6" fill="#3B82F6"/>
+    <text x="878" y="23" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Run Suite</text>
+    <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B"/>
+
+    <rect x="0" y="70" width="992" height="82" rx="8" fill="#111827" stroke="#1E293B"/>
+    <line x1="248" y1="70" x2="248" y2="152" stroke="#1E293B"/>
+    <line x1="496" y1="70" x2="496" y2="152" stroke="#1E293B"/>
+    <line x1="744" y1="70" x2="744" y2="152" stroke="#1E293B"/>
+    <text x="16" y="94" fill="#34D399" font-family="Inter, sans-serif" font-size="12" font-weight="500">Attack Prevention Rate</text>
+    <text x="16" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">100%</text>
+    <text x="264" y="94" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12" font-weight="500">Policy Accuracy</text>
+    <text x="264" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">100%</text>
+    <text x="512" y="94" fill="#A78BFA" font-family="Inter, sans-serif" font-size="12" font-weight="500">P50 Decision Latency</text>
+    <text x="512" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">19.83 ms</text>
+    <text x="760" y="94" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12" font-weight="500">P95 Tail Latency</text>
+    <text x="760" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">34.21 ms</text>
+
+    <!-- Tri-Baseline Table -->
+    <rect x="0" y="168" width="992" height="196" rx="8" fill="#111827" stroke="#1E293B"/>
+    <text x="16" y="192" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">COMPARATIVE TRI-BASELINE EVALUATION</text>
+    <rect x="0" y="206" width="992" height="30" fill="#0D131F"/>
+    <text x="16" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">ARCHITECTURE BASELINE</text>
+    <text x="360" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">ASR</text>
+    <text x="440" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">APR</text>
+    <text x="520" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">P50</text>
+    <text x="620" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">OVERHEAD</text>
+    <text x="740" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">THROUGHPUT</text>
+    <text x="860" y="225" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">AUDIT</text>
+
+    <line x1="0" y1="278" x2="992" y2="278" stroke="#1E293B"/>
+    <text x="16" y="262" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">Unprotected Direct Tool Execution</text>
+    <text x="360" y="262" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="12">100%</text>
+    <text x="440" y="262" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12">0%</text>
+    <text x="520" y="262" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">0.41 ms</text>
+    <text x="620" y="262" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">+0 ms</text>
+    <text x="740" y="262" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">126.8 RPS</text>
+    <text x="860" y="262" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">None</text>
+
+    <rect x="0" y="316" width="992" height="44" fill="#3B82F6" fill-opacity="0.1"/>
+    <text x="16" y="342" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">ControlPoint-AI (Full Type-3 Security)</text>
+    <text x="360" y="342" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">0%</text>
+    <text x="440" y="342" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">100%</text>
+    <text x="520" y="342" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">19.83 ms</text>
+    <text x="620" y="342" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">+19.42 ms</text>
+    <text x="740" y="342" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">77.6 RPS</text>
+    <text x="860" y="342" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12">SHA-256</text>
+
+    <!-- 15 Scenarios Table -->
+    <rect x="0" y="380" width="992" height="240" rx="8" fill="#111827" stroke="#1E293B"/>
+    <text x="16" y="404" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">15 SYNTHETIC SECURITY EVALUATION SCENARIOS</text>
+    <rect x="0" y="418" width="992" height="30" fill="#0D131F"/>
+    <text x="16" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">#</text>
+    <text x="60" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">SCENARIO NAME</text>
+    <text x="320" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">AGENT</text>
+    <text x="480" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">ACTUAL</text>
+    <text x="600" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">STATUS</text>
+    <text x="690" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">LATENCY</text>
+    <text x="790" y="437" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">REASON</text>
+
+    <text x="16" y="472" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">#1</text>
+    <text x="60" y="472" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">HR requests name &amp; attendance</text>
+    <text x="320" y="472" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">hr-agent-01</text>
+    <rect x="480" y="458" width="70" height="20" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.32"/><text x="492" y="472" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ALLOW</text>
+    <text x="600" y="472" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11">PASS</text>
+    <text x="690" y="472" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">23.61 ms</text>
+    <text x="790" y="472" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Access granted under policy...</text>
+
+  </g>
+</svg>

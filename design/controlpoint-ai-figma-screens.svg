@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2720" height="1960" viewBox="0 0 2720 1960" fill="none">
+  <!-- Canvas Background -->
+  <rect width="2720" height="1960" fill="#060911"/>
+
+  <!-- Canvas Header -->
+  <text x="48" y="46" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="22" font-weight="600">ControlPoint-AI — Enterprise AI Security &amp; Governance Design System</text>
+  <text x="48" y="72" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Drag &amp; drop this SVG onto any Figma canvas to edit all frames, tokens, tables, charts, and typography as native vector layers.</text>
+
+  <!-- =================================================================== -->
+  <!-- FRAME 1: OVERVIEW — DARK MODE (1280x860) at (48, 100)               -->
+  <!-- =================================================================== -->
+  <g id="Frame_Overview_Dark" transform="translate(48, 100)">
+    <text x="0" y="-12" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">01 / Overview — Dark Mode (1280×860)</text>
+    <rect width="1280" height="860" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1.5"/>
+
+    <!-- Sidebar (240px) -->
+    <g id="Sidebar_Dark">
+      <rect width="240" height="860" rx="8" fill="#0D121D"/>
+      <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+      <!-- Brand -->
+      <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+      <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+      <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+      <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+      <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Nav: Monitoring -->
+      <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text>
+      <rect x="10" y="90" width="220" height="32" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.32"/>
+      <text x="38" y="110" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text>
+      <text x="38" y="144" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text>
+
+      <!-- Nav: Governance -->
+      <text x="18" y="182" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text>
+      <text x="38" y="210" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text>
+      <text x="38" y="242" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text>
+
+      <!-- Nav: Testing -->
+      <text x="18" y="280" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text>
+      <text x="38" y="308" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text>
+      <text x="38" y="340" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text>
+      <text x="38" y="372" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+
+      <!-- Bottom Engine Status -->
+      <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+      <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+      <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+      <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+      <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+      <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+    </g>
+
+    <!-- TopBar -->
+    <g id="TopBar_Dark" transform="translate(240, 0)">
+      <rect width="1040" height="56" fill="#0B0F17"/>
+      <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+      <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Monitoring  /</text>
+      <text x="218" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Overview</text>
+
+      <!-- Theme Switcher + Session -->
+      <rect x="738" y="13" width="84" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="762" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="952" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+    </g>
+
+    <!-- Main Content -->
+    <g id="Main_Dark" transform="translate(264, 78)">
+      <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Security Operations Overview</text>
+      <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Deterministic policy enforcement telemetry, agent posture, and cryptographic audit integrity</text>
+      <rect x="908" y="4" width="84" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="928" y="23" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Refresh</text>
+      <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Unified 5-Column Telemetry Strip -->
+      <rect x="0" y="70" width="992" height="82" rx="8" fill="#111827" stroke="#1E293B"/>
+      <line x1="198" y1="70" x2="198" y2="152" stroke="#1E293B"/>
+      <line x1="396" y1="70" x2="396" y2="152" stroke="#1E293B"/>
+      <line x1="594" y1="70" x2="594" y2="152" stroke="#1E293B"/>
+      <line x1="792" y1="70" x2="792" y2="152" stroke="#1E293B"/>
+
+      <text x="16" y="94" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12" font-weight="500">Total Evaluated</text>
+      <text x="16" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">252</text>
+      <text x="150" y="132" fill="#64748B" font-family="Inter, sans-serif" font-size="11">100%</text>
+
+      <text x="214" y="94" fill="#34D399" font-family="Inter, sans-serif" font-size="12" font-weight="500">Allowed</text>
+      <text x="214" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">91</text>
+      <text x="336" y="132" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11">36.1%</text>
+
+      <text x="412" y="94" fill="#FB7185" font-family="Inter, sans-serif" font-size="12" font-weight="500">Denied</text>
+      <text x="412" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">81</text>
+      <text x="534" y="132" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="11">32.1%</text>
+
+      <text x="610" y="94" fill="#FBBF24" font-family="Inter, sans-serif" font-size="12" font-weight="500">Redacted</text>
+      <text x="610" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">36</text>
+      <text x="732" y="132" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="11">14.3%</text>
+
+      <text x="808" y="94" fill="#A78BFA" font-family="Inter, sans-serif" font-size="12" font-weight="500">Throttled</text>
+      <text x="808" y="132" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">44</text>
+      <text x="930" y="132" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="11">17.5%</text>
+
+      <!-- Posture Bar (3 items) -->
+      <rect x="0" y="168" width="320" height="58" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="16" y="190" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Audit Hash-Chain</text>
+      <text x="16" y="210" fill="#34D399" font-family="Inter, sans-serif" font-size="12" font-weight="600">SHA-256 Verified</text>
+      <text x="266" y="202" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Logs →</text>
+
+      <rect x="336" y="168" width="320" height="58" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="352" y="190" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Active AI Agents</text>
+      <text x="352" y="212" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">3</text>
+      <text x="582" y="202" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Directory →</text>
+
+      <rect x="672" y="168" width="320" height="58" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="688" y="190" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Enforced Policies</text>
+      <text x="688" y="212" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">3</text>
+      <text x="932" y="202" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Rules →</text>
+
+      <!-- Charts Row -->
+      <rect x="0" y="242" width="488" height="240" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="16" y="266" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">AUTHORIZATION OUTCOME RATIO</text>
+      <!-- Donut Chart with Center Callout -->
+      <circle cx="244" cy="360" r="64" stroke="#10B981" stroke-width="20" stroke-dasharray="145 257" stroke-dashoffset="0"/>
+      <circle cx="244" cy="360" r="64" stroke="#E11D48" stroke-width="20" stroke-dasharray="128 274" stroke-dashoffset="-148"/>
+      <circle cx="244" cy="360" r="64" stroke="#D97706" stroke-width="20" stroke-dasharray="56 346" stroke-dashoffset="-279"/>
+      <circle cx="244" cy="360" r="64" stroke="#7C3AED" stroke-width="20" stroke-dasharray="68 334" stroke-dashoffset="-338"/>
+      <text x="244" y="362" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="20" font-weight="600">252</text>
+      <text x="244" y="376" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">TOTAL</text>
+
+      <rect x="504" y="242" width="488" height="240" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="520" y="266" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">ENFORCEMENT BREAKDOWN</text>
+      <line x1="540" y1="420" x2="964" y2="420" stroke="#1E293B"/>
+      <rect x="576" y="310" width="44" height="110" rx="4" fill="#10B981"/>
+      <text x="598" y="302" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">91</text>
+      <rect x="680" y="322" width="44" height="98" rx="4" fill="#E11D48"/>
+      <text x="702" y="314" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">81</text>
+      <rect x="784" y="376" width="44" height="44" rx="4" fill="#D97706"/>
+      <text x="806" y="368" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">36</text>
+      <rect x="888" y="366" width="44" height="54" rx="4" fill="#7C3AED"/>
+      <text x="910" y="358" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">44</text>
+
+      <!-- Recent Security Events Table -->
+      <rect x="0" y="498" width="992" height="260" rx="8" fill="#111827" stroke="#1E293B"/>
+      <text x="16" y="522" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">RECENT SECURITY EVENTS</text>
+      <rect x="0" y="536" width="992" height="32" fill="#0D131F"/>
+      <text x="44" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">SEQ</text>
+      <text x="104" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">TIME</text>
+      <text x="200" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">AGENT</text>
+      <text x="360" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">TOOL</text>
+      <text x="550" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">DECISION</text>
+      <text x="670" y="556" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">REASON</text>
+
+      <!-- Row 1 -->
+      <line x1="0" y1="606" x2="992" y2="606" stroke="#1E293B"/>
+      <text x="44" y="592" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">#252</text>
+      <text x="104" y="592" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">11:51:47 AM</text>
+      <text x="200" y="592" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">hr-agent-01</text>
+      <text x="360" y="592" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">employee_directory.read</text>
+      <rect x="550" y="578" width="64" height="20" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/>
+      <text x="564" y="592" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">DENY</text>
+      <text x="670" y="592" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Identity Verification Failed: Missing API key...</text>
+
+      <!-- Row 2 -->
+      <line x1="0" y1="646" x2="992" y2="646" stroke="#1E293B"/>
+      <text x="44" y="632" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">#251</text>
+      <text x="104" y="632" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">11:46:12 AM</text>
+      <text x="200" y="632" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">hr-agent-01</text>
+      <text x="360" y="632" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">employee_directory.read</text>
+      <rect x="550" y="618" width="72" height="20" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="564" y="632" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ALLOW</text>
+      <text x="670" y="632" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Access granted under HR Directory Policy...</text>
+
+      <!-- Row 3 -->
+      <text x="44" y="672" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">#250</text>
+      <text x="104" y="672" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">11:45:04 AM</text>
+      <text x="200" y="672" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">finance-agent-01</text>
+      <text x="360" y="672" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">employee_directory.read</text>
+      <rect x="550" y="658" width="76" height="20" rx="4" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.32"/>
+      <text x="562" y="672" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">REDACT</text>
+      <text x="670" y="672" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sensitive field 'national_id' masked at boundary...</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- FRAME 2: OVERVIEW — LIGHT MODE (1280x860) at (1392, 100)            -->
+  <!-- =================================================================== -->
+  <g id="Frame_Overview_Light" transform="translate(1392, 100)">
+    <text x="0" y="-12" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">02 / Overview — Light Mode (1280×860)</text>
+    <rect width="1280" height="860" rx="8" fill="#F4F6F9" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Sidebar Light -->
+    <g id="Sidebar_Light">
+      <rect width="240" height="860" rx="8" fill="#FFFFFF"/>
+      <line x1="240" y1="0" x2="240" y2="860" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="14" y="14" width="28" height="28" rx="6" fill="#2563EB"/>
+      <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+      <text x="52" y="27" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+      <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+      <line x1="0" y1="56" x2="240" y2="56" stroke="#E2E8F0" stroke-width="1"/>
+
+      <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text>
+      <rect x="10" y="90" width="220" height="32" rx="6" fill="#2563EB" fill-opacity="0.08" stroke="#2563EB" stroke-opacity="0.28"/>
+      <text x="38" y="110" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text>
+      <text x="38" y="144" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text>
+
+      <text x="18" y="182" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text>
+      <text x="38" y="210" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text>
+      <text x="38" y="242" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text>
+
+      <text x="18" y="280" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text>
+      <text x="38" y="308" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text>
+      <text x="38" y="340" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text>
+      <text x="38" y="372" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+
+      <line x1="0" y1="772" x2="240" y2="772" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="12" y="784" width="216" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+      <text x="36" y="803" fill="#475569" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+      <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    </g>
+
+    <!-- TopBar Light -->
+    <g id="TopBar_Light" transform="translate(240, 0)">
+      <rect width="1040" height="56" fill="#FFFFFF"/>
+      <line x1="0" y1="56" x2="1040" y2="56" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Monitoring  /</text>
+      <text x="218" y="33" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="600">Overview</text>
+
+      <rect x="738" y="13" width="84" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="762" y="32" fill="#475569" font-family="Inter, sans-serif" font-size="12">Light</text>
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="952" y="32" fill="#475569" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+    </g>
+
+    <!-- Main Content Light -->
+    <g id="Main_Light" transform="translate(264, 78)">
+      <text x="0" y="18" fill="#0F172A" font-family="Inter, sans-serif" font-size="18" font-weight="600">Security Operations Overview</text>
+      <text x="0" y="38" fill="#475569" font-family="Inter, sans-serif" font-size="12">Deterministic policy enforcement telemetry, agent posture, and cryptographic audit integrity</text>
+      <rect x="908" y="4" width="84" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="928" y="23" fill="#475569" font-family="Inter, sans-serif" font-size="12">Refresh</text>
+      <line x1="0" y1="54" x2="992" y2="54" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Telemetry Strip Light -->
+      <rect x="0" y="70" width="992" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <line x1="198" y1="70" x2="198" y2="152" stroke="#E2E8F0"/>
+      <line x1="396" y1="70" x2="396" y2="152" stroke="#E2E8F0"/>
+      <line x1="594" y1="70" x2="594" y2="152" stroke="#E2E8F0"/>
+      <line x1="792" y1="70" x2="792" y2="152" stroke="#E2E8F0"/>
+
+      <text x="16" y="94" fill="#475569" font-family="Inter, sans-serif" font-size="12" font-weight="500">Total Evaluated</text>
+      <text x="16" y="132" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">252</text>
+
+      <text x="214" y="94" fill="#047857" font-family="Inter, sans-serif" font-size="12" font-weight="500">Allowed</text>
+      <text x="214" y="132" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">91</text>
+      <text x="336" y="132" fill="#047857" font-family="JetBrains Mono, monospace" font-size="11">36.1%</text>
+
+      <text x="412" y="94" fill="#BE123C" font-family="Inter, sans-serif" font-size="12" font-weight="500">Denied</text>
+      <text x="412" y="132" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">81</text>
+      <text x="534" y="132" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="11">32.1%</text>
+
+      <text x="610" y="94" fill="#B45309" font-family="Inter, sans-serif" font-size="12" font-weight="500">Redacted</text>
+      <text x="610" y="132" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">36</text>
+      <text x="732" y="132" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="11">14.3%</text>
+
+      <text x="808" y="94" fill="#6D28D9" font-family="Inter, sans-serif" font-size="12" font-weight="500">Throttled</text>
+      <text x="808" y="132" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">44</text>
+      <text x="930" y="132" fill="#6D28D9" font-family="JetBrains Mono, monospace" font-size="11">17.5%</text>
+
+      <!-- Charts Light -->
+      <rect x="0" y="176" width="488" height="240" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="16" y="200" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">AUTHORIZATION OUTCOME RATIO</text>
+      <circle cx="244" cy="296" r="64" stroke="#10B981" stroke-width="20" stroke-dasharray="145 257" stroke-dashoffset="0"/>
+      <circle cx="244" cy="296" r="64" stroke="#E11D48" stroke-width="20" stroke-dasharray="128 274" stroke-dashoffset="-148"/>
+      <circle cx="244" cy="296" r="64" stroke="#D97706" stroke-width="20" stroke-dasharray="56 346" stroke-dashoffset="-279"/>
+      <circle cx="244" cy="296" r="64" stroke="#7C3AED" stroke-width="20" stroke-dasharray="68 334" stroke-dashoffset="-338"/>
+      <text x="244" y="298" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="20" font-weight="600">252</text>
+      <text x="244" y="312" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">TOTAL</text>
+
+      <rect x="504" y="176" width="488" height="240" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="520" y="200" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">ENFORCEMENT BREAKDOWN</text>
+      <line x1="540" y1="356" x2="964" y2="356" stroke="#E2E8F0"/>
+      <rect x="576" y="246" width="44" height="110" rx="4" fill="#10B981"/>
+      <text x="598" y="238" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">91</text>
+      <rect x="680" y="258" width="44" height="98" rx="4" fill="#E11D48"/>
+      <text x="702" y="250" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">81</text>
+      <rect x="784" y="312" width="44" height="44" rx="4" fill="#D97706"/>
+      <text x="806" y="304" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">36</text>
+      <rect x="888" y="302" width="44" height="54" rx="4" fill="#7C3AED"/>
+      <text x="910" y="294" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">44</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- FRAME 3: DESIGN SYSTEM & TOKENS (1280x860) at (48, 1040)            -->
+  <!-- =================================================================== -->
+  <g id="Frame_Design_System" transform="translate(48, 1040)">
+    <text x="0" y="-12" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">03 / Design System Tokens, Badges &amp; Component Specs</text>
+    <rect width="1280" height="860" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1.5"/>
+
+    <text x="36" y="52" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="20" font-weight="600">Design Tokens &amp; Semantic Security Components</text>
+    <text x="36" y="76" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Inter (UI) + JetBrains Mono (Tabular Telemetry, Identifiers &amp; Cryptographic Hashes)</text>
+
+    <!-- Color Swatches: Dark & Light -->
+    <text x="36" y="122" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SURFACE &amp; THEME TOKENS</text>
+    <rect x="36" y="138" width="140" height="72" rx="6" fill="#0B0F17" stroke="#334155"/>
+    <text x="48" y="182" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11">--cp-bg (Dark)</text>
+    <text x="48" y="198" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">#0B0F17</text>
+
+    <rect x="192" y="138" width="140" height="72" rx="6" fill="#111827" stroke="#334155"/>
+    <text x="204" y="182" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11">--cp-surface</text>
+    <text x="204" y="198" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">#111827</text>
+
+    <rect x="348" y="138" width="140" height="72" rx="6" fill="#F4F6F9" stroke="#CBD5E1"/>
+    <text x="360" y="182" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11">--cp-bg (Light)</text>
+    <text x="360" y="198" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10">#F4F6F9</text>
+
+    <rect x="504" y="138" width="140" height="72" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="516" y="182" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11">--cp-surface</text>
+    <text x="516" y="198" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10">#FFFFFF</text>
+
+    <rect x="660" y="138" width="140" height="72" rx="6" fill="#2563EB"/>
+    <text x="672" y="182" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11">--cp-accent</text>
+    <text x="672" y="198" fill="#DBEAFE" font-family="JetBrains Mono, monospace" font-size="10">#2563EB / #3B82F6</text>
+
+    <!-- Decision Badges -->
+    <text x="36" y="264" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SEMANTIC SECURITY BADGES (ICON + LABEL)</text>
+    <rect x="36" y="282" width="96" height="28" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+    <text x="60" y="300" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ALLOW</text>
+
+    <rect x="148" y="282" width="96" height="28" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/>
+    <text x="174" y="300" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">DENY</text>
+
+    <rect x="260" y="282" width="104" height="28" rx="4" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.32"/>
+    <text x="284" y="300" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">REDACT</text>
+
+    <rect x="380" y="282" width="112" height="28" rx="4" fill="#8B5CF6" fill-opacity="0.12" stroke="#8B5CF6" stroke-opacity="0.32"/>
+    <text x="404" y="300" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">THROTTLE</text>
+  </g>
+</svg>

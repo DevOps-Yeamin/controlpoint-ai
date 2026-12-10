@@ -11,7 +11,8 @@ import {
   Shield,
   X,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
+  Network
 } from 'lucide-react';
 
 export interface NavItem {
@@ -28,6 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'policies', label: 'Policies & Access', section: 'Governance', icon: Lock },
   { id: 'playground', label: 'Security Playground', section: 'Testing & Protocol', icon: Terminal },
   { id: 'benchmarks', label: 'Evaluation Suite', section: 'Testing & Protocol', icon: ShieldCheck },
+  { id: 'mcp', label: 'MCP Governance', section: 'Testing & Protocol', icon: Network },
   { id: 'nlip', label: 'NLIP Protocol', section: 'Testing & Protocol', icon: Layers }
 ];
 

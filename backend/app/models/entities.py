@@ -95,3 +95,42 @@ class SyntheticEmployee(Base):
     attendance = Column(String(32), nullable=False)
     salary = Column(Float, nullable=False)
     national_id = Column(String(64), nullable=False)
+
+class MCPServerRegistration(Base):
+    __tablename__ = "mcp_servers"
+
+    id = Column(String(64), primary_key=True, index=True)
+    name = Column(String(128), nullable=False)
+    origin_type = Column(String(16), nullable=False, default="external")  # "built" | "external"
+    protocol_version = Column(String(32), default="2025-11-25")
+    transport = Column(String(32), nullable=False, default="streamable-http")  # "stdio" | "streamable-http"
+    endpoint_or_command = Column(Text, nullable=False)
+    args_json = Column(Text, default="[]")
+    auth_required = Column(Boolean, default=True)
+    auth_status = Column(String(32), default="unverified")
+    connection_status = Column(String(32), default="disconnected")
+    tools_json = Column(Text, default="[]")
+    resources_json = Column(Text, default="[]")
+    prompts_json = Column(Text, default="[]")
+    reuse_projects = Column(Text, default="[]")
+    last_error = Column(Text, nullable=True)
+    last_connected_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+
+
+class SecurityTestRun(Base):
+    __tablename__ = "security_test_runs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    suite_name = Column(String(128), nullable=False, default="pytest")
+    run_source = Column(String(64), nullable=False, default="junit_xml")
+    passed = Column(Integer, nullable=False, default=0)
+    failed = Column(Integer, nullable=False, default=0)
+    skipped = Column(Integer, nullable=False, default=0)
+    errors = Column(Integer, nullable=False, default=0)
+    total = Column(Integer, nullable=False, default=0)
+    duration_seconds = Column(Float, nullable=True)
+    status = Column(String(32), nullable=False, default="unknown")  # passed | failed | error
+    executed_at = Column(DateTime(timezone=True), default=utc_now, index=True)
+    details_json = Column(Text, default="{}")
+    created_at = Column(DateTime(timezone=True), default=utc_now)

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" fill="none">
+  <rect width="1280" height="860" fill="#0B0F17"/>
+  <g id="Sidebar">
+    <rect width="240" height="860" fill="#0D121D"/>
+    <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+    <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+    <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+    <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text><text x="36" y="111" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text><text x="36" y="143" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text><text x="18" y="170" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text><rect x="10" y="182" width="220" height="30" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/><text x="36" y="201" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text><text x="36" y="233" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text><text x="18" y="260" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text><text x="36" y="291" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text><text x="36" y="323" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text><text x="36" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+    <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+    <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+    <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+  </g>
+  <g id="TopBar" transform="translate(240, 0)">
+    <rect width="1040" height="56" fill="#111827"/>
+    <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Governance  /</text>
+    <text x="236" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">AI Agents</text>
+    <rect x="738" y="13" width="84" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="762" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+    
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="952" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+  </g>
+  <g id="Main" transform="translate(264, 78)">
+    
+    <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">AI Agent Identity Directory</text>
+    <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Registered autonomous agents, cryptographic credentials, role assignments, and per-minute rate quotas</text>
+    <rect x="862" y="4" width="130" height="30" rx="6" fill="#3B82F6"/>
+    <text x="884" y="23" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">+ Register Agent</text>
+    <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B"/>
+
+    <rect x="0" y="70" width="992" height="52" rx="8" fill="#111827" stroke="#1E293B"/>
+    <rect x="12" y="81" width="760" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="26" y="100" fill="#64748B" font-family="Inter, sans-serif" font-size="12">Search by agent name, identifier, or role...</text>
+    <rect x="784" y="81" width="140" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="798" y="100" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">All Statuses</text>
+
+    <rect x="0" y="138" width="992" height="250" rx="8" fill="#111827" stroke="#1E293B"/>
+    <rect x="0" y="138" width="992" height="34" fill="#0D131F"/>
+    <text x="16" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">AGENT IDENTITY</text>
+    <text x="260" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">IDENTIFIER</text>
+    <text x="410" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">ROLE</text>
+    <text x="570" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">QUOTA</text>
+    <text x="670" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">STATUS</text>
+    <text x="920" y="159" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">ACTIONS</text>
+
+    <!-- Row 1 -->
+    <line x1="0" y1="226" x2="992" y2="226" stroke="#1E293B"/>
+    <rect x="16" y="186" width="28" height="28" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/>
+    <text x="54" y="198" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">HR Specialist Agent</text>
+    <text x="54" y="214" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Authorized for employee attendance</text>
+    <text x="260" y="204" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">hr-agent-01</text>
+    <rect x="410" y="190" width="106" height="22" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="420" y="205" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11">HR Specialist</text>
+    <text x="570" y="205" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">20 req/min</text>
+    <rect x="670" y="190" width="64" height="22" rx="11" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+    <text x="686" y="205" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Active</text>
+    <rect x="816" y="188" width="76" height="26" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="836" y="205" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Rotate</text>
+    <rect x="900" y="188" width="76" height="26" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/>
+    <text x="920" y="205" fill="#FB7185" font-family="Inter, sans-serif" font-size="11">Revoke</text>
+
+    <!-- Row 2 -->
+    <line x1="0" y1="282" x2="992" y2="282" stroke="#1E293B"/>
+    <rect x="16" y="242" width="28" height="28" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/>
+    <text x="54" y="254" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">Finance Operations Agent</text>
+    <text x="54" y="270" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Payroll and compensation scope</text>
+    <text x="260" y="260" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">finance-agent-01</text>
+    <rect x="410" y="246" width="118" height="22" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="420" y="261" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11">Financial Analyst</text>
+    <text x="570" y="261" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">20 req/min</text>
+    <rect x="670" y="246" width="64" height="22" rx="11" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+    <text x="686" y="261" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Active</text>
+    <rect x="816" y="244" width="76" height="26" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="836" y="261" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Rotate</text>
+    <rect x="900" y="244" width="76" height="26" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/>
+    <text x="920" y="261" fill="#FB7185" font-family="Inter, sans-serif" font-size="11">Revoke</text>
+
+    <!-- Row 3 -->
+    <rect x="16" y="298" width="28" height="28" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/>
+    <text x="54" y="310" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">Guest Directory Agent</text>
+    <text x="54" y="326" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Public non-PII directory lookup</text>
+    <text x="260" y="316" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">guest-agent-01</text>
+    <rect x="410" y="302" width="110" height="22" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="420" y="317" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11">External Guest</text>
+    <text x="570" y="317" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">5 req/min</text>
+    <rect x="670" y="302" width="64" height="22" rx="11" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+    <text x="686" y="317" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Active</text>
+    <rect x="816" y="300" width="76" height="26" rx="4" fill="#0D131F" stroke="#1E293B"/>
+    <text x="836" y="317" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Rotate</text>
+    <rect x="900" y="300" width="76" height="26" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/>
+    <text x="920" y="317" fill="#FB7185" font-family="Inter, sans-serif" font-size="11">Revoke</text>
+
+  </g>
+</svg>

@@ -7,7 +7,13 @@ import {
   SecurityExecuteResponse,
   BenchmarkReport,
   SessionStatus,
-  PlaygroundPreset
+  PlaygroundPreset,
+  MCPOverview,
+  AnalyticsGranularity,
+  AnalyticsRangePreset,
+  MCPStatusAnalytics,
+  SecurityAnalyticsOverview,
+  SecurityTestsAnalytics
 } from "../types";
 
 const API_BASE = "/api";
@@ -341,6 +347,116 @@ export const api = {
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.detail || "NLIP processing failed");
+    }
+    return res.json();
+  },
+
+  // MCP Governance & Registry
+  async getMCPOverview(): Promise<MCPOverview> {
+    const res = await fetch(`${API_BASE}/mcp/overview`, prepareFetchOptions("GET"));
+    if (!res.ok) throw new Error("Failed to load MCP governance overview");
+    return res.json();
+  },
+
+  async registerMCPServer(data: {
+    id: string;
+    name: string;
+    transport: "stdio" | "streamable-http";
+    endpoint_or_command: string;
+    args?: string[];
+    auth_required?: boolean;
+    reuse_projects?: string[];
+  }) {
+    const res = await fetch(`${API_BASE}/mcp/servers`, prepareFetchOptions("POST", {}, data));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to register MCP server");
+    }
+    return res.json();
+  },
+
+  async testMCPServer(serverId: string) {
+    const res = await fetch(
+      `${API_BASE}/mcp/servers/${encodeURIComponent(serverId)}/test`,
+      prepareFetchOptions("POST")
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "MCP connection test failed");
+    }
+    return res.json();
+  },
+
+  async deleteMCPServer(serverId: string) {
+    const res = await fetch(
+      `${API_BASE}/mcp/servers/${encodeURIComponent(serverId)}`,
+      prepareFetchOptions("DELETE")
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to remove MCP server");
+    }
+    return res.json();
+  },
+
+  async executeMCPTool(data: {
+    server_id: string;
+    tool_name: string;
+    arguments: Record<string, any>;
+    agent_id?: string;
+    api_key?: string;
+    enforce_agent_auth?: boolean;
+  }) {
+    const res = await fetch(`${API_BASE}/mcp/tools/execute`, prepareFetchOptions("POST", {}, data));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "MCP tool execution failed");
+    }
+    return res.json();
+  },
+
+  // Security Analytics Dashboard
+  async getAnalyticsOverview(params?: {
+    range?: AnalyticsRangePreset;
+    granularity?: AnalyticsGranularity;
+    start_date?: string;
+    end_date?: string;
+    probe_mcp?: boolean;
+  }): Promise<SecurityAnalyticsOverview> {
+    const qs = new URLSearchParams();
+    if (params?.range) qs.set("range", params.range);
+    if (params?.granularity) qs.set("granularity", params.granularity);
+    if (params?.start_date) qs.set("start_date", params.start_date);
+    if (params?.end_date) qs.set("end_date", params.end_date);
+    if (params?.probe_mcp) qs.set("probe_mcp", "true");
+    const res = await fetch(`${API_BASE}/analytics/overview?${qs.toString()}`, prepareFetchOptions("GET"));
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to load security analytics");
+    }
+    return res.json();
+  },
+
+  async getMCPHealthStatus(probe = false): Promise<MCPStatusAnalytics> {
+    const res = await fetch(
+      `${API_BASE}/analytics/mcp-status?probe=${probe ? "true" : "false"}`,
+      prepareFetchOptions("GET")
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to check MCP server status");
+    }
+    return res.json();
+  },
+
+  async importJUnitResults(xml_content: string, suite_name = "pytest"): Promise<SecurityTestsAnalytics> {
+    const res = await fetch(
+      `${API_BASE}/analytics/security-tests/import-junit`,
+      prepareFetchOptions("POST", {}, { xml_content, suite_name })
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to import JUnit XML test results");
     }
     return res.json();
   }

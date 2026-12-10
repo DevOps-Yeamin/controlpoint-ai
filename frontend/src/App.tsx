@@ -7,6 +7,7 @@ import { AgentsView } from './components/AgentsView';
 import { PoliciesView } from './components/PoliciesView';
 import { AuditLogsView } from './components/AuditLogsView';
 import { BenchmarkView } from './components/BenchmarkView';
+import { MCPView } from './components/MCPView';
 import { NLIPView } from './components/NLIPView';
 import { ToastContainer, ToastMessage } from './components/ui/Toast';
 import { ThemeProvider } from './context/ThemeContext';
@@ -160,6 +161,13 @@ const AppShell: React.FC = () => {
           )}
           {activeTab === 'benchmarks' && (
             <BenchmarkView
+              session={session}
+              onRequestLogin={() => setLoginModalOpen(true)}
+              onToast={addToast}
+            />
+          )}
+          {activeTab === 'mcp' && (
+            <MCPView
               session={session}
               onRequestLogin={() => setLoginModalOpen(true)}
               onToast={addToast}

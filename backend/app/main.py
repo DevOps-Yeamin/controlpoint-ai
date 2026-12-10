@@ -7,27 +7,48 @@ _project_root = Path(__file__).resolve().parent.parent.parent
 if str(_project_root) not in sys.path:
     sys.path.insert(0, str(_project_root))
 
-from contextlib import asynccontextmanager
+import hmac
+from contextlib import asynccontextmanager, AsyncExitStack
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 
 from backend.app.core.config import settings
+from backend.app.core.auth import validate_session_cookie
 from backend.app.database import engine, Base, SessionLocal
 from backend.app.engine.seed import seed_database
+from backend.app.mcp_registry import ensure_builtin_mcp_servers
 from backend.app.api.endpoints import router as api_router
+from backend.app.api.analytics import router as analytics_router
+from controlpoint_mcp.config import mcp_config
+from controlpoint_mcp.servers.security_server import security_mcp
+from controlpoint_mcp.servers.audit_server import audit_mcp
+from controlpoint_mcp.servers.resource_server import resource_mcp
+
+_security_mcp_http = security_mcp.streamable_http_app(streamable_http_path="/")
+_audit_mcp_http = audit_mcp.streamable_http_app(streamable_http_path="/")
+_resource_mcp_http = resource_mcp.streamable_http_app(streamable_http_path="/")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize database tables
+    # Initialize database tables and seed defaults + MCP registry
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         seed_database(db)
+        ensure_builtin_mcp_servers(db)
     finally:
         db.close()
-    yield
+
+    async with AsyncExitStack() as stack:
+        import anyio
+        for mgr in (security_mcp.session_manager, audit_mcp.session_manager, resource_mcp.session_manager):
+            if getattr(mgr, "_has_started", False) and getattr(mgr, "_task_group", None) is None:
+                mgr._has_started = False
+                mgr._run_lock = anyio.Lock()
+            await stack.enter_async_context(mgr.run())
+        yield
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -70,6 +91,30 @@ async def security_middleware(request: Request, call_next):
             content={"detail": "Payload too large. Maximum allowable request size is 5MB."}
         )
 
+    # Enforce authentication for remote Streamable HTTP MCP endpoints (/mcp/*)
+    if request.url.path.startswith("/mcp") and mcp_config.require_remote_auth:
+        authorized = False
+        if "cp_session" in request.cookies and validate_session_cookie(request):
+            authorized = True
+        else:
+            auth_hdr = request.headers.get("authorization", "")
+            admin_hdr = request.headers.get("x-admin-key", "")
+            token = ""
+            if auth_hdr.lower().startswith("bearer "):
+                token = auth_hdr[7:].strip()
+            elif admin_hdr:
+                token = admin_hdr.strip()
+
+            expected_tokens = [t for t in (mcp_config.auth_token, settings.ADMIN_API_KEY) if t]
+            if token and any(hmac.compare_digest(token, exp) for exp in expected_tokens):
+                authorized = True
+
+        if not authorized:
+            return JSONResponse(
+                status_code=401,
+                content={"detail": "MCP authentication required. Provide valid Bearer token or admin session."}
+            )
+
     try:
         response = await call_next(request)
     except Exception as exc:
@@ -92,6 +137,12 @@ async def security_middleware(request: Request, call_next):
 
 # Include API Router
 app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(analytics_router, prefix=settings.API_V1_STR)
+
+# Mount Streamable HTTP MCP Servers
+app.mount("/mcp/security", _security_mcp_http)
+app.mount("/mcp/audit", _audit_mcp_http)
+app.mount("/mcp/resources", _resource_mcp_http)
 
 # Serve compiled React frontend if present
 frontend_dist = settings.FRONTEND_DIST_DIR

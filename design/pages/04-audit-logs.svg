@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" fill="none">
+  <rect width="1280" height="860" fill="#0B0F17"/>
+  <g id="Sidebar">
+    <rect width="240" height="860" fill="#0D121D"/>
+    <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+    <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+    <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+    <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text><text x="36" y="111" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text><rect x="10" y="124" width="220" height="30" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/><text x="36" y="143" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text><text x="18" y="170" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text><text x="36" y="201" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text><text x="36" y="233" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text><text x="18" y="260" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text><text x="36" y="291" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text><text x="36" y="323" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text><text x="36" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+    <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+    <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+    <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+  </g>
+  <g id="TopBar" transform="translate(240, 0)">
+    <rect width="1040" height="56" fill="#111827"/>
+    <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Monitoring  /</text>
+    <text x="236" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Audit Logs</text>
+    <rect x="738" y="13" width="84" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="762" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+    
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="952" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+  </g>
+  <g id="Main" transform="translate(264, 78)">
+    
+    <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Audit Logs &amp; Forensic Trail</text>
+    <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Immutable, SHA-256 hash-chained security event log proving every policy decision and redaction</text>
+    <rect x="854" y="4" width="138" height="30" rx="6" fill="#3B82F6"/>
+    <text x="874" y="23" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Verify Hash-Chain</text>
+    <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B"/>
+
+    <!-- Chain Verified Banner -->
+    <rect x="0" y="70" width="992" height="44" rx="8" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.3"/>
+    <text x="18" y="96" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Cryptographic Hash-Chain Integrity Verified</text>
+    <text x="292" y="96" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">(252 sequential blocks verified from genesis)</text>
+    <rect x="886" y="81" width="90" height="22" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.35"/>
+    <text x="898" y="96" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">CHAIN VALID</text>
+
+    <!-- Filter Bar -->
+    <rect x="0" y="128" width="992" height="52" rx="8" fill="#111827" stroke="#1E293B"/>
+    <rect x="12" y="139" width="460" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="26" y="158" fill="#64748B" font-family="Inter, sans-serif" font-size="12">Search agent, tool, reason, or entry hash...</text>
+    <rect x="484" y="139" width="130" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="496" y="158" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">Agent ID...</text>
+    <rect x="626" y="139" width="140" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="640" y="158" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">All Decisions</text>
+    <rect x="778" y="139" width="140" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="792" y="158" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">All Time</text>
+    <rect x="930" y="139" width="48" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+
+    <!-- Audit Table with Expanded Proof Row -->
+    <rect x="0" y="196" width="992" height="440" rx="8" fill="#111827" stroke="#1E293B"/>
+    <rect x="0" y="196" width="992" height="34" rx="8" fill="#0D131F"/>
+    <text x="36" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">BLOCK</text>
+    <text x="104" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">TIMESTAMP</text>
+    <text x="230" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">AGENT &amp; ROLE</text>
+    <text x="380" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">TOOL &amp; OP</text>
+    <text x="560" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">DECISION</text>
+    <text x="670" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">REDACTIONS</text>
+    <text x="780" y="217" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">REASON</text>
+
+    <text x="36" y="256" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">#252</text>
+    <text x="104" y="256" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">11:51:47 AM</text>
+    <text x="230" y="256" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">hr-agent-01</text>
+    <text x="380" y="256" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">employee_directory.read</text>
+    <rect x="560" y="242" width="62" height="20" rx="4" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.32"/><text x="572" y="256" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">DENY</text>
+    <text x="670" y="256" fill="#64748B" font-family="Inter, sans-serif" font-size="12">—</text>
+    <text x="780" y="256" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Identity Verification Failed...</text>
+
+    <!-- Expanded Proof Drawer -->
+    <rect x="0" y="274" width="992" height="148" fill="#0D131F"/>
+    <text x="24" y="298" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600">FULL POLICY DECISION EXPLANATION</text>
+    <text x="24" y="318" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">Identity Verification Failed: Missing agent API key credentials for hr-agent-01.</text>
+    <text x="24" y="352" fill="#64748B" font-family="Inter, sans-serif" font-size="10">REQUESTED FIELDS</text>
+    <text x="24" y="370" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">name, attendance</text>
+    <text x="220" y="352" fill="#64748B" font-family="Inter, sans-serif" font-size="10">REDACTED FIELDS</text>
+    <text x="220" y="370" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">None</text>
+
+    <rect x="510" y="286" width="460" height="122" rx="6" fill="#111827" stroke="#1E293B"/>
+    <text x="524" y="306" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600">CRYPTOGRAPHIC HASH-CHAIN PROOF</text>
+    <text x="524" y="328" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">Entry Hash:</text>
+    <text x="630" y="328" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">8f4d21e9c044b71a9b8e30f12...3698a9</text>
+    <text x="524" y="348" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">Prev Hash:</text>
+    <text x="630" y="348" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">3b91a02c77d1904e5a22b11c8...91c402</text>
+    <text x="524" y="368" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">Request Hash:</text>
+    <text x="630" y="368" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">a7c0e91b332f1900d21e448a1...4d8e20</text>
+    <text x="524" y="388" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">Response Hash:</text>
+    <text x="630" y="388" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">e3b0c44298fc1c149afbf4c89...b855</text>
+
+    <line x1="0" y1="464" x2="992" y2="464" stroke="#1E293B"/>
+    <text x="36" y="448" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">#251</text>
+    <text x="104" y="448" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">11:46:12 AM</text>
+    <text x="230" y="448" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="500">hr-agent-01</text>
+    <text x="380" y="448" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">employee_directory.read</text>
+    <rect x="560" y="434" width="70" height="20" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.32"/><text x="572" y="448" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ALLOW</text>
+    <text x="670" y="448" fill="#64748B" font-family="Inter, sans-serif" font-size="12">—</text>
+    <text x="780" y="448" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Access granted under HR Policy...</text>
+
+  </g>
+</svg>

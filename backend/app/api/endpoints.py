@@ -1931,3 +1931,141 @@ def process_nlip_message(
         redacted_fields=result.redacted_fields,
         audit_hash=result.audit_entry_hash
     )
+
+
+# ----------------- MCP Management & Registry API (Admin Protected) -----------------
+from pydantic import BaseModel as _MCPBaseModel
+from backend.app.models.entities import MCPServerRegistration
+from backend.app.mcp_registry import (
+    get_mcp_overview,
+    test_and_discover_server,
+    build_target_from_registration,
+    ensure_builtin_mcp_servers,
+    _serialize_server,
+)
+from controlpoint_mcp.client import ControlPointMCPClient
+
+
+class MCPServerRegisterRequest(_MCPBaseModel):
+    id: str
+    name: str
+    transport: str = "streamable-http"
+    endpoint_or_command: str
+    args: List[str] = []
+    auth_required: bool = True
+    reuse_projects: List[str] = []
+
+
+class MCPToolExecuteRequest(_MCPBaseModel):
+    server_id: str
+    tool_name: str
+    arguments: Dict[str, Any] = {}
+    agent_id: Optional[str] = None
+    api_key: Optional[str] = None
+    enforce_agent_auth: bool = False
+    bearer_token: Optional[str] = None
+
+
+@router.get("/mcp/overview", tags=["MCP Governance"])
+def mcp_overview(
+    db: Session = Depends(get_db),
+    admin: str = Depends(verify_admin_access),
+):
+    """Admin-only: Return real-time MCP server inventory, tool/resource/prompt registries, stats, and MCP audit logs."""
+    return get_mcp_overview(db)
+
+
+@router.post("/mcp/servers", tags=["MCP Governance"])
+def register_mcp_server(
+    payload: MCPServerRegisterRequest,
+    db: Session = Depends(get_db),
+    admin: str = Depends(verify_admin_access),
+):
+    """Admin-only: Register an external or custom MCP server for discovery and governance."""
+    ensure_builtin_mcp_servers(db)
+    clean_id = payload.id.strip()
+    if not clean_id or " " in clean_id:
+        raise HTTPException(status_code=400, detail="Server ID must be non-empty and contain no spaces.")
+
+    existing = db.query(MCPServerRegistration).filter(MCPServerRegistration.id == clean_id).first()
+    if existing:
+        raise HTTPException(status_code=409, detail=f"MCP server '{clean_id}' is already registered.")
+
+    transport = payload.transport.strip().lower()
+    if transport not in ("stdio", "streamable-http"):
+        raise HTTPException(status_code=400, detail="Transport must be 'stdio' or 'streamable-http'.")
+
+    reg = MCPServerRegistration(
+        id=clean_id,
+        name=payload.name.strip(),
+        origin_type="external",
+        protocol_version="2025-11-25",
+        transport=transport,
+        endpoint_or_command=payload.endpoint_or_command.strip(),
+        args_json=json.dumps(payload.args),
+        auth_required=payload.auth_required,
+        auth_status="configured" if payload.auth_required else "open",
+        connection_status="registered",
+        reuse_projects=json.dumps(payload.reuse_projects),
+    )
+    db.add(reg)
+    db.commit()
+    db.refresh(reg)
+    return _serialize_server(reg)
+
+
+@router.post("/mcp/servers/{server_id}/test", tags=["MCP Governance"])
+async def test_mcp_server_connection(
+    server_id: str,
+    bearer_token: Optional[str] = None,
+    db: Session = Depends(get_db),
+    admin: str = Depends(verify_admin_access),
+):
+    """Admin-only: Connect to an MCP server via real MCP protocol and discover tools, resources, and prompts."""
+    try:
+        return await test_and_discover_server(db, server_id, bearer_token=bearer_token or settings.ADMIN_API_KEY)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@router.delete("/mcp/servers/{server_id}", tags=["MCP Governance"])
+def delete_mcp_server(
+    server_id: str,
+    db: Session = Depends(get_db),
+    admin: str = Depends(verify_admin_access),
+):
+    """Admin-only: Remove an external MCP server registration. Built-in ControlPoint servers cannot be deleted."""
+    reg = db.query(MCPServerRegistration).filter(MCPServerRegistration.id == server_id).first()
+    if not reg:
+        raise HTTPException(status_code=404, detail="MCP server not found.")
+    if reg.origin_type == "built":
+        raise HTTPException(status_code=400, detail="Built-in ControlPoint MCP servers cannot be deleted.")
+    db.delete(reg)
+    db.commit()
+    return {"status": "deleted", "server_id": server_id}
+
+
+@router.post("/mcp/tools/execute", tags=["MCP Governance"])
+async def execute_mcp_tool(
+    payload: MCPToolExecuteRequest,
+    db: Session = Depends(get_db),
+    admin: str = Depends(verify_admin_access),
+):
+    """Admin-only: Execute a discovered MCP tool through ControlPointMCPClient with policy enforcement and audit logging."""
+    ensure_builtin_mcp_servers(db)
+    reg = db.query(MCPServerRegistration).filter(MCPServerRegistration.id == payload.server_id).first()
+    if not reg:
+        raise HTTPException(status_code=404, detail=f"MCP server '{payload.server_id}' not found.")
+
+    target = build_target_from_registration(reg, bearer_token=payload.bearer_token or settings.ADMIN_API_KEY)
+    client = ControlPointMCPClient(target)
+    try:
+        return await client.call_tool(
+            tool_name=payload.tool_name,
+            arguments=payload.arguments,
+            agent_id=payload.agent_id,
+            api_key=payload.api_key,
+            enforce_agent_auth=payload.enforce_agent_auth,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"MCP tool execution failed: {str(exc)}")

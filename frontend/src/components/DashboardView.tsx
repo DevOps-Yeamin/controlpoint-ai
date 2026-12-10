@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ShieldCheck,
   ShieldAlert,
   EyeOff,
   Gauge,
@@ -14,28 +13,26 @@ import {
   ChevronDown,
   ChevronRight,
   ArrowRight,
-  AlertCircle
+  AlertCircle,
+  Calendar,
 } from 'lucide-react';
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-  LabelList
-} from 'recharts';
 import { api } from '../services/api';
-import { DashboardSummary, SessionStatus } from '../types';
-import { useTheme } from '../context/ThemeContext';
+import {
+  AnalyticsGranularity,
+  AnalyticsRangePreset,
+  DashboardSummary,
+  SecurityAnalyticsOverview,
+  SessionStatus,
+} from '../types';
 import { AuthBarrier } from './AuthBarrier';
 import { PageHeader } from './ui/PageHeader';
 import { DecisionBadge } from './ui/DecisionBadge';
 import { EmptyState, TableSkeleton } from './ui/EmptyState';
+import { SecurityDecisionDonutChart } from './analytics/SecurityDecisionDonutChart';
+import { AgentActivityChart } from './analytics/AgentActivityChart';
+import { PolicyViolationTrendsChart } from './analytics/PolicyViolationTrendsChart';
+import { MCPConnectionStatusPanel } from './analytics/MCPConnectionStatusPanel';
+import { SecurityTestStatsPanel } from './analytics/SecurityTestStatsPanel';
 
 interface DashboardViewProps {
   session?: SessionStatus;
@@ -43,49 +40,118 @@ interface DashboardViewProps {
   onNavigate?: (tab: string) => void;
 }
 
+const RANGE_OPTIONS: Array<{ value: AnalyticsRangePreset; label: string }> = [
+  { value: '24h', label: '24 Hours' },
+  { value: '7d', label: '7 Days' },
+  { value: '30d', label: '30 Days' },
+  { value: 'all', label: 'All Time' },
+];
+
 export const DashboardView: React.FC<DashboardViewProps> = ({
   session,
   onRequestLogin,
-  onNavigate
+  onNavigate,
 }) => {
-  const { resolvedTheme } = useTheme();
   const [data, setData] = useState<DashboardSummary | null>(null);
+  const [analytics, setAnalytics] = useState<SecurityAnalyticsOverview | null>(null);
+  const [rangePreset, setRangePreset] = useState<AnalyticsRangePreset>('7d');
+  const [granularity, setGranularity] = useState<AnalyticsGranularity>('day');
   const [loading, setLoading] = useState<boolean>(true);
+  const [probingMcp, setProbingMcp] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [expandedSeq, setExpandedSeq] = useState<number | null>(null);
 
-  const fetchDashboard = async () => {
+  const fetchAll = useCallback(
+    async (probeMcp = false) => {
+      try {
+        setLoading(true);
+        setError(null);
+        const [summaryRes, analyticsRes] = await Promise.all([
+          api.getDashboardSummary(),
+          api.getAnalyticsOverview({
+            range: rangePreset,
+            granularity,
+            probe_mcp: probeMcp,
+          }),
+        ]);
+        setData(summaryRes);
+        setAnalytics(analyticsRes);
+      } catch (err: any) {
+        setError(err.message || 'Failed to load security telemetry');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [rangePreset, granularity]
+  );
+
+  const handleRangeChange = (nextRange: AnalyticsRangePreset) => {
+    setRangePreset(nextRange);
+    setGranularity(nextRange === '24h' ? 'hour' : 'day');
+  };
+
+  const handleProbeMcp = async () => {
     try {
-      setLoading(true);
-      setError(null);
-      const res = await api.getDashboardSummary();
-      setData(res);
+      setProbingMcp(true);
+      const mcpStatus = await api.getMCPHealthStatus(true);
+      setAnalytics((prev) => (prev ? { ...prev, mcp_status: mcpStatus } : prev));
     } catch (err: any) {
-      setError(err.message || 'Failed to load security telemetry');
+      setError(err.message || 'Failed to probe MCP servers');
     } finally {
-      setLoading(false);
+      setProbingMcp(false);
     }
+  };
+
+  const handleImportJUnit = async (xmlContent: string) => {
+    const imported = await api.importJUnitResults(xmlContent, 'pytest');
+    setAnalytics((prev) =>
+      prev
+        ? {
+            ...prev,
+            security_tests: {
+              ...imported,
+              available: true,
+              message: null,
+            },
+          }
+        : prev
+    );
   };
 
   useEffect(() => {
     if (session === undefined || session.authenticated) {
-      fetchDashboard();
+      fetchAll(false);
     } else {
       setData(null);
+      setAnalytics(null);
       setLoading(false);
     }
+  }, [session?.authenticated, fetchAll]);
+
+  // Periodic MCP health status refresh using standard polling interval
+  useEffect(() => {
+    if (session && !session.authenticated) return;
+    const interval = setInterval(async () => {
+      try {
+        const mcpStatus = await api.getMCPHealthStatus(false);
+        setAnalytics((prev) => (prev ? { ...prev, mcp_status: mcpStatus } : prev));
+      } catch {
+        // Ignore background polling errors
+      }
+    }, 30000);
+    return () => clearInterval(interval);
   }, [session?.authenticated]);
 
   if (session && !session.authenticated) {
     return (
       <div className="space-y-5">
         <PageHeader
-          title="Security Operations Overview"
-          description="Deterministic policy enforcement telemetry, agent posture, and cryptographic audit integrity"
+          title="Security Analytics Dashboard"
+          description="Deterministic policy enforcement telemetry, agent activity, MCP server health, and verification posture"
         />
         <AuthBarrier
           title="Security Dashboard Authentication Required"
-          description="Administrative credentials are required to inspect real-time security enforcement metrics, active agents, policies, and tamper-evident audit chains."
+          description="Administrative credentials are required to inspect real-time security enforcement metrics, active agents, policies, MCP health, and tamper-evident audit chains."
           onRequestLogin={onRequestLogin}
         />
       </div>
@@ -95,42 +161,45 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const total = data?.total_requests ?? 0;
   const pct = (val: number) => (total > 0 ? `${((val / total) * 100).toFixed(1)}%` : '0.0%');
 
-  const chartData = data
-    ? [
-        { name: 'Allowed', value: data.allowed_requests, color: '#10b981' },
-        { name: 'Denied', value: data.denied_requests, color: '#e11d48' },
-        { name: 'Redacted', value: data.redacted_requests, color: '#d97706' },
-        { name: 'Throttled', value: data.throttled_requests, color: '#7c3aed' }
-      ]
-    : [];
-
-  const tooltipStyle: React.CSSProperties = {
-    backgroundColor: resolvedTheme === 'dark' ? '#111827' : '#ffffff',
-    borderColor: resolvedTheme === 'dark' ? '#334155' : '#cbd5e1',
-    color: resolvedTheme === 'dark' ? '#f1f5f9' : '#0f172a',
-    borderRadius: '6px',
-    fontSize: '12px',
-    boxShadow: 'var(--cp-shadow-lg)'
-  };
-
-  const axisColor = resolvedTheme === 'dark' ? '#94a3b8' : '#64748b';
-  const gridColor = resolvedTheme === 'dark' ? '#1e293b' : '#e2e8f0';
-
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Security Operations Overview"
-        description="Deterministic policy enforcement telemetry, agent posture, and cryptographic audit integrity"
+        title="Security Analytics Dashboard"
+        description="Deterministic policy enforcement telemetry, agent activity, MCP health, and verification posture"
         actions={
-          <button
-            type="button"
-            onClick={fetchDashboard}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--cp-surface)] hover:bg-[var(--cp-surface-hover)] text-[var(--cp-text-secondary)] hover:text-[var(--cp-text)] rounded-md border border-[var(--cp-border)] text-xs font-medium transition cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
-            Refresh
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Analytics date range filter"
+              className="inline-flex items-center rounded-md border border-[var(--cp-border)] bg-[var(--cp-surface)] p-0.5 text-xs"
+            >
+              <Calendar className="w-3.5 h-3.5 text-[var(--cp-text-muted)] mx-1.5" aria-hidden="true" />
+              {RANGE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => handleRangeChange(opt.value)}
+                  className={`px-2.5 py-1 rounded text-xs font-medium transition cursor-pointer ${
+                    rangePreset === opt.value
+                      ? 'bg-[var(--cp-accent)] text-white'
+                      : 'text-[var(--cp-text-secondary)] hover:text-[var(--cp-text)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => fetchAll(false)}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--cp-surface)] hover:bg-[var(--cp-surface-hover)] text-[var(--cp-text-secondary)] hover:text-[var(--cp-text)] rounded-md border border-[var(--cp-border)] text-xs font-medium transition cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              Refresh
+            </button>
+          </div>
         }
       />
 
@@ -140,7 +209,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           style={{
             backgroundColor: 'var(--cp-danger-bg)',
             borderColor: 'var(--cp-danger-border)',
-            color: 'var(--cp-danger-text)'
+            color: 'var(--cp-danger-text)',
           }}
           className="p-3 rounded-md border text-xs flex items-center justify-between gap-3"
         >
@@ -150,7 +219,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
           <button
             type="button"
-            onClick={fetchDashboard}
+            onClick={() => fetchAll(false)}
             className="px-2.5 py-1 rounded border border-current/25 font-medium cursor-pointer"
           >
             Retry
@@ -169,7 +238,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-2xl font-semibold text-[var(--cp-text)] font-mono tabular-nums">
               {total}
             </span>
-            <span className="text-[11px] text-[var(--cp-text-muted)]">100%</span>
+            <span className="text-[11px] text-[var(--cp-text-muted)]">All-Time</span>
           </div>
         </div>
 
@@ -307,100 +376,36 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
-      {/* Analytics Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="bg-[var(--cp-surface)] border border-[var(--cp-border)] rounded-lg p-4 shadow-[var(--cp-shadow-sm)]">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--cp-text-secondary)] flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--cp-accent-text)]" aria-hidden="true" />
-              Authorization Outcome Ratio
-            </h2>
-          </div>
-          <div className="h-52 flex items-center justify-center relative">
-            {chartData.every((d) => d.value === 0) ? (
-              <div className="text-[var(--cp-text-muted)] text-xs text-center">
-                No telemetry records yet. Execute requests in the Security Playground.
-              </div>
-            ) : (
-              <>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={chartData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={56}
-                      outerRadius={78}
-                      paddingAngle={3}
-                      dataKey="value"
-                      stroke="none"
-                    >
-                      {chartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={tooltipStyle} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xl font-semibold font-mono tabular-nums text-[var(--cp-text)]">
-                    {total}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-wider text-[var(--cp-text-muted)]">
-                    Total
-                  </span>
-                </div>
-              </>
-            )}
-          </div>
-          <div className="flex flex-wrap justify-center gap-4 pt-2 border-t border-[var(--cp-border)] text-xs">
-            {chartData.map((item) => (
-              <div key={item.name} className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} aria-hidden="true" />
-                <span className="text-[var(--cp-text-secondary)]">
-                  {item.name}:{' '}
-                  <strong className="text-[var(--cp-text)] font-mono tabular-nums">{item.value}</strong>
-                </span>
-              </div>
-            ))}
-          </div>
+      {/* Primary Analytics Row: Decision Distribution + Agent Activity Over Time */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-5">
+          <SecurityDecisionDonutChart data={analytics?.decisions ?? null} loading={loading} />
         </div>
+        <div className="lg:col-span-7">
+          <AgentActivityChart
+            data={analytics?.agent_activity ?? null}
+            granularity={granularity}
+            onGranularityChange={setGranularity}
+            loading={loading}
+          />
+        </div>
+      </div>
 
-        <div className="bg-[var(--cp-surface)] border border-[var(--cp-border)] rounded-lg p-4 shadow-[var(--cp-shadow-sm)]">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--cp-text-secondary)] flex items-center gap-2">
-              <Gauge className="w-3.5 h-3.5 text-[var(--cp-accent-text)]" aria-hidden="true" />
-              Enforcement Breakdown
-            </h2>
-          </div>
-          <div className="h-52">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 20, right: 8, left: -18, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                <XAxis dataKey="name" stroke={axisColor} fontSize={11} tickLine={false} />
-                <YAxis stroke={axisColor} fontSize={11} tickLine={false} axisLine={false} />
-                <Tooltip
-                  cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.04)' }}
-                  contentStyle={tooltipStyle}
-                />
-                <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={44}>
-                  {chartData.map((entry, index) => (
-                    <Cell key={`bar-${index}`} fill={entry.color} />
-                  ))}
-                  <LabelList
-                    dataKey="value"
-                    position="top"
-                    fill={axisColor}
-                    fontSize={11}
-                    fontFamily="JetBrains Mono, monospace"
-                  />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="text-[11px] text-[var(--cp-text-muted)] text-center pt-2 border-t border-[var(--cp-border)]">
-            Live tool-call decisions recorded in tamper-evident audit storage
-          </p>
+      {/* Secondary Analytics Row: Policy Violation Trends + MCP Server Health + Security Tests */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-6">
+          <PolicyViolationTrendsChart data={analytics?.policy_violations ?? null} loading={loading} />
+        </div>
+        <div className="lg:col-span-6 grid grid-cols-1 gap-5">
+          <MCPConnectionStatusPanel
+            data={analytics?.mcp_status ?? null}
+            probing={probingMcp}
+            onProbe={handleProbeMcp}
+          />
+          <SecurityTestStatsPanel
+            data={analytics?.security_tests ?? null}
+            onImportJUnit={handleImportJUnit}
+          />
         </div>
       </div>
 
@@ -529,7 +534,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                       style={{
                                         color: ev.redacted_fields?.length
                                           ? 'var(--cp-warning-text)'
-                                          : 'var(--cp-text-muted)'
+                                          : 'var(--cp-text-muted)',
                                       }}
                                     >
                                       {ev.redacted_fields?.length ? ev.redacted_fields.join(', ') : 'None'}

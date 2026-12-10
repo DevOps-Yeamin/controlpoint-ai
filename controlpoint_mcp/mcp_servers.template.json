@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "controlpoint-security-mcp": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "controlpoint_mcp.servers.security_server", "--transport", "stdio"],
+      "env": {
+        "ENVIRONMENT": "development",
+        "CONTROLPOINT_MCP_DENYLIST": "shell_exec,raw_sql,delete_database"
+      }
+    },
+    "controlpoint-audit-mcp": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "controlpoint_mcp.servers.audit_server", "--transport", "stdio"]
+    },
+    "controlpoint-resource-mcp": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "controlpoint_mcp.servers.resource_server", "--transport", "stdio"]
+    },
+    "controlpoint-security-http": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:8000/mcp/security",
+      "headers": {
+        "Authorization": "Bearer ${CONTROLPOINT_MCP_TOKEN}"
+      }
+    }
+  }
+}

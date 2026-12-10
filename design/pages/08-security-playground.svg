@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" fill="none">
+  <rect width="1280" height="860" fill="#0B0F17"/>
+  <g id="Sidebar">
+    <rect width="240" height="860" fill="#0D121D"/>
+    <line x1="240" y1="0" x2="240" y2="860" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="#3B82F6"/>
+    <path d="M28 20L22 22.5V27.5C22 31.2 24.5 34.6 28 35.5C31.5 34.6 34 31.2 34 27.5V22.5L28 20Z" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="52" y="27" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="13" font-weight="600">ControlPoint-AI</text>
+    <text x="52" y="41" fill="#64748B" font-family="Inter, sans-serif" font-size="10">IndustrySphere AI</text>
+    <line x1="0" y1="56" x2="240" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="18" y="80" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">MONITORING</text><text x="36" y="111" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Overview</text><text x="36" y="143" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Audit Logs</text><text x="18" y="170" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">GOVERNANCE</text><text x="36" y="201" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">AI Agents</text><text x="36" y="233" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Policies &amp; Access</text><text x="18" y="260" fill="#64748B" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">TESTING &amp; PROTOCOL</text><rect x="10" y="272" width="220" height="30" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.3"/><text x="36" y="291" fill="#60A5FA" font-family="Inter, sans-serif" font-size="13" font-weight="500">Security Playground</text><text x="36" y="323" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">Evaluation Suite</text><text x="36" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" font-weight="500">NLIP Protocol</text>
+    <line x1="0" y1="772" x2="240" y2="772" stroke="#1E293B" stroke-width="1"/>
+    <rect x="12" y="784" width="216" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <circle cx="26" cy="799" r="3.5" fill="#10B981"/>
+    <text x="36" y="803" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Engine Online</text>
+    <text x="182" y="803" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">Type-3</text>
+    <text x="16" y="836" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Collapse sidebar</text>
+  </g>
+  <g id="TopBar" transform="translate(240, 0)">
+    <rect width="1040" height="56" fill="#111827"/>
+    <line x1="0" y1="56" x2="1040" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="33" fill="#64748B" font-family="Inter, sans-serif" font-size="12">ControlPoint-AI  /  Testing &amp; Protocol  /</text>
+    <text x="236" y="33" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Security Playground</text>
+    <rect x="738" y="13" width="84" height="30" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="762" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dark</text>
+    
+      <rect x="832" y="13" width="96" height="30" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3"/>
+      <text x="846" y="32" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="500">Superadmin</text>
+      <rect x="938" y="13" width="78" height="30" rx="6" fill="#111827" stroke="#1E293B"/>
+      <text x="952" y="32" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Sign Out</text>
+  </g>
+  <g id="Main" transform="translate(264, 78)">
+    
+    <text x="0" y="18" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="18" font-weight="600">Security Engine Playground</text>
+    <text x="0" y="38" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Simulate autonomous agent tool requests against ControlPoint-AI's Type-3 Security Enforcement Engine</text>
+    <line x1="0" y1="54" x2="992" y2="54" stroke="#1E293B"/>
+
+    <!-- Left Config -->
+    <rect x="0" y="70" width="400" height="220" rx="8" fill="#111827" stroke="#1E293B"/>
+    <text x="16" y="94" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">1. AGENT IDENTITY &amp; CREDENTIALS</text>
+    <rect x="16" y="108" width="116" height="46" rx="6" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.4"/>
+    <text x="26" y="128" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11" font-weight="600">HR</text>
+    <text x="26" y="144" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">HR Specialist</text>
+    <rect x="142" y="108" width="116" height="46" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="152" y="128" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Finance</text>
+    <text x="152" y="144" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Financial Analyst</text>
+    <rect x="268" y="108" width="116" height="46" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="278" y="128" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Guest</text>
+    <text x="278" y="144" fill="#64748B" font-family="Inter, sans-serif" font-size="10">External Guest</text>
+    <text x="16" y="178" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Agent Identifier</text>
+    <rect x="16" y="186" width="368" height="30" rx="6" fill="#0D131F" stroke="#334155"/>
+    <text x="26" y="205" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="12">hr-agent-01</text>
+    <text x="16" y="238" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Cryptographic API Key</text>
+    <rect x="16" y="246" width="368" height="30" rx="6" fill="#0D131F" stroke="#334155"/>
+
+    <rect x="0" y="306" width="400" height="290" rx="8" fill="#111827" stroke="#1E293B"/>
+    <text x="16" y="330" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">2. TARGET TOOL &amp; REQUESTED SCOPE</text>
+    <rect x="16" y="356" width="178" height="30" rx="6" fill="#0D131F" stroke="#334155"/>
+    <text x="26" y="375" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="12">employee_directory</text>
+    <rect x="206" y="356" width="178" height="30" rx="6" fill="#0D131F" stroke="#334155"/>
+    <text x="216" y="375" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">read</text>
+    <rect x="16" y="544" width="268" height="34" rx="6" fill="#3B82F6"/>
+    <text x="110" y="565" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Execute Tool</text>
+    <rect x="296" y="544" width="88" height="34" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="316" y="565" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Dry Run</text>
+
+    <!-- Right Enforcement Output -->
+    <rect x="420" y="70" width="572" height="526" rx="8" fill="#111827" stroke="#1E293B"/>
+    <text x="440" y="96" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" font-weight="600">DETERMINISTIC ENFORCEMENT OUTPUT</text>
+    <text x="860" y="96" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">1.84 ms · Block #253</text>
+    <line x1="420" y1="112" x2="992" y2="112" stroke="#1E293B"/>
+
+    <rect x="440" y="128" width="532" height="74" rx="6" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.32"/>
+    <rect x="456" y="142" width="74" height="20" rx="4" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.32"/><text x="468" y="156" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">REDACT</text>
+    <text x="542" y="156" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Execution Permitted (Sanitized)</text>
+    <text x="456" y="182" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12">Sensitive field 'salary' redacted per HR Employee Directory Policy.</text>
+
+    <rect x="440" y="218" width="532" height="220" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="456" y="242" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">[</text>
+    <text x="468" y="262" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">"name": "Alice Chen",</text>
+    <text x="468" y="282" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="11">"attendance": "98.5%",</text>
+    <text x="468" y="302" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="11">"salary": "[REDACTED: SENSITIVE_FIELD]"</text>
+    <text x="456" y="322" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">]</text>
+
+    <rect x="440" y="454" width="532" height="60" rx="6" fill="#0D131F" stroke="#1E293B"/>
+    <text x="456" y="476" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="12" font-weight="600">Tamper-Evident SHA-256 Audit Proof</text>
+    <text x="456" y="498" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">9a72c4d0e1f84a62c9b04d1f2a773c18e9024b11f89c3d41...</text>
+
+  </g>
+</svg>

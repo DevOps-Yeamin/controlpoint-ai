@@ -1,0 +1,108 @@
+{
+  "built_servers": [
+    {
+      "id": "controlpoint-security-mcp",
+      "name": "ControlPoint Security MCP Server",
+      "module": "controlpoint_mcp.servers.security_server",
+      "version": "1.0.0",
+      "protocol_version": "2025-11-25",
+      "transports": ["stdio", "streamable-http"],
+      "http_mount": "/mcp/security/"
+    },
+    {
+      "id": "controlpoint-audit-mcp",
+      "name": "ControlPoint Audit & Monitoring MCP Server",
+      "module": "controlpoint_mcp.servers.audit_server",
+      "version": "1.0.0",
+      "protocol_version": "2025-11-25",
+      "transports": ["stdio", "streamable-http"],
+      "http_mount": "/mcp/audit/"
+    },
+    {
+      "id": "controlpoint-resource-mcp",
+      "name": "ControlPoint Agent Resource MCP Server",
+      "module": "controlpoint_mcp.servers.resource_server",
+      "version": "1.0.0",
+      "protocol_version": "2025-11-25",
+      "transports": ["stdio", "streamable-http"],
+      "http_mount": "/mcp/resources/"
+    }
+  ],
+  "used_external_servers": [],
+  "clients": [
+    {
+      "name": "ControlPointMCPClient",
+      "module": "controlpoint_mcp.client",
+      "sdk": "mcp==2.3.0",
+      "transports": ["stdio", "streamable-http"],
+      "security_enforced": true
+    }
+  ],
+  "transports": [
+    "stdio",
+    "streamable-http"
+  ],
+  "tools": [
+    {"server": "controlpoint-security-mcp", "name": "authorize_tool_call"},
+    {"server": "controlpoint-security-mcp", "name": "validate_permissions"},
+    {"server": "controlpoint-security-mcp", "name": "check_security_policy"},
+    {"server": "controlpoint-security-mcp", "name": "inspect_tool_arguments"},
+    {"server": "controlpoint-security-mcp", "name": "redact_sensitive_data"},
+    {"server": "controlpoint-security-mcp", "name": "record_security_event"},
+    {"server": "controlpoint-audit-mcp", "name": "create_audit_log"},
+    {"server": "controlpoint-audit-mcp", "name": "retrieve_audit_logs"},
+    {"server": "controlpoint-audit-mcp", "name": "inspect_agent_activity"},
+    {"server": "controlpoint-audit-mcp", "name": "detect_policy_violations"},
+    {"server": "controlpoint-audit-mcp", "name": "generate_security_report"}
+  ],
+  "resources": [
+    {"server": "controlpoint-resource-mcp", "uri": "security://policies"},
+    {"server": "controlpoint-resource-mcp", "uri": "security://permissions"},
+    {"server": "controlpoint-resource-mcp", "uri": "security://agent-status"},
+    {"server": "controlpoint-resource-mcp", "uri": "security://audit-summary"}
+  ],
+  "prompts": [
+    {"server": "controlpoint-resource-mcp", "name": "security_review"},
+    {"server": "controlpoint-resource-mcp", "name": "agent_permission_review"},
+    {"server": "controlpoint-resource-mcp", "name": "tool_call_risk_assessment"}
+  ],
+  "projects_reusing_servers": [
+    "ControlPoint-AI (backend/app/mcp_registry.py)",
+    "examples/external_agent_project/agent_runner.py"
+  ],
+  "verified_connections": [
+    {
+      "server_id": "controlpoint-security-mcp",
+      "transport": "stdio",
+      "client": "ControlPointMCPClient",
+      "verified_by": "backend/tests/test_mcp.py::test_stdio_discovery_all_three_servers"
+    },
+    {
+      "server_id": "controlpoint-security-mcp",
+      "transport": "streamable-http",
+      "endpoint": "/mcp/security/",
+      "client": "ControlPointMCPClient",
+      "verified_by": "backend/tests/test_mcp.py::test_streamable_http_transport_and_auth"
+    },
+    {
+      "server_id": "controlpoint-audit-mcp",
+      "transport": "stdio",
+      "client": "ControlPointMCPClient",
+      "verified_by": "backend/tests/test_mcp.py::test_stdio_discovery_all_three_servers"
+    },
+    {
+      "server_id": "controlpoint-resource-mcp",
+      "transport": "stdio",
+      "client": "ControlPointMCPClient",
+      "verified_by": "backend/tests/test_mcp.py::test_stdio_resources_and_prompts_no_secrets_exposed"
+    }
+  ],
+  "automated_test_results": [
+    {
+      "suite": "backend/tests/test_mcp.py",
+      "passed": 6,
+      "failed": 0,
+      "command": "pytest backend/tests/test_mcp.py -v"
+    }
+  ]
+}
